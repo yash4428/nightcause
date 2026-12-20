@@ -13,7 +13,7 @@ export const ConfigSchema = z.object({
   SONAR_PROJECT_KEY: z.string().default(""),
   SONAR_HOST: z.string().url().default("https://sonarcloud.io"),
   PROMETHEUS_URL: z.string().url().default("http://localhost:9090"),
-  JAEGER_URL: z.string().url().default("http://localhost:16686"),
+  JAEGER_URL: z.string().url().default("http://localhost:16686/jaeger/ui"),
   FALKORDB_URL: z.string().default("redis://localhost:6381"),
   DEMO_REPO_PATH: z.string().default("../graphhacks/opentelemetry-demo"),
   NOTIFY_WEBHOOK_URL: z.string().default(""),

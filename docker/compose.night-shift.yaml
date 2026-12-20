@@ -1,0 +1,18 @@
+# Overlay on the OpenTelemetry Demo's own compose files (see stack.sh).
+# The demo already publishes Prometheus on host 9090, but publishes Jaeger's UI on a random host port, so we pin
+# Jaeger, and add FalkorDB for the Investigator's dependency graph. Host 6381 avoids other local Redis/FalkorDB.
+services:
+  jaeger:
+    ports:
+      - "127.0.0.1:16686:16686"
+
+  falkordb:
+    image: falkordb/falkordb:v4.22.1
+    container_name: night-shift-falkordb
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:6381:6379"
+    deploy:
+      resources:
+        limits:
+          memory: 512M
