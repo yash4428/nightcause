@@ -1,0 +1,53 @@
+{
+  "name": "rootcause-night-shift",
+  "version": "0.1.0",
+  "description": "Omega agents that take the night shift on the OpenTelemetry Demo: detect, find the root cause in FalkorDB, fix through Tirion, gate on SonarQube, report.",
+  "scripts": {
+    "stack:up": "bash docker/stack.sh up",
+    "stack:down": "bash docker/stack.sh down",
+    "shift": "tsx src/workflow/night-shift.ts",
+    "chaos": "tsx chaos/runner.ts",
+    "report": "tsx src/agents/reporter.ts",
+    "log:summary": "tsx src/log/summary.ts",
+    "resume:demo": "tsx scripts/resume-demo.ts",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yash4428/nightcause.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/yash4428/nightcause/issues"
+  },
+  "homepage": "https://github.com/yash4428/nightcause#readme",
+  "dependencies": {
+    "@future-agi/omega-core": "^1.8.0",
+    "@future-agi/omega-memory": "^1.8.0",
+    "@future-agi/omega-sdk": "^1.8.0",
+    "@octokit/rest": "^22.0.1",
+    "ioredis": "^6.2.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.76.0",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.18"
+  }
+}
