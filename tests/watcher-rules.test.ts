@@ -219,3 +219,36 @@ describe("hold for two ticks (default rules)", () => {
     expect(() => tick([healthy("cart")], old as typeof state, now)).not.toThrow();
   });
 });
+
+describe("latency floor and merge target", () => {
+  it("does not open an incident for a sub-second p95 jump, even far above baseline", () => {
+    let state = emptyState();
+    let now = T0;
+    for (let i = 0; i < 12; i++) {
+      state = tick([healthy("shipping", 5)], state, now).state;
+      now += MIN;
+    }
+    let r = tick([healthy("shipping", 360)], state, now);
+    r = tick([healthy("shipping", 360)], r.state, now + MIN);
+    expect(r.opened).toEqual([]);
+  });
+
+  it("merges new symptoms into the open incident sharing the most services", () => {
+    const sick = (s: string) => ({ service: s, requestRate: 1, errorRate: 0.9, p95Ms: 100 });
+    let state = emptyState();
+    let now = T0;
+    for (let i = 0; i < 12; i++) {
+      state = tick(
+        ["shipping", "payment", "checkout"].map((s) => healthy(s)),
+        state,
+        now,
+      ).state;
+      now += MIN;
+    }
+    const r1 = tick([sick("shipping"), healthy("payment"), healthy("checkout")], state, now, R); // inc-001 shipping
+    const r2 = tick([healthy("shipping"), sick("payment"), sick("checkout")], r1.state, now + MIN, R); // inc-002 payment+checkout
+    const r3 = tick([sick("shipping"), sick("payment"), sick("checkout")], r2.state, now + 2 * MIN, R);
+    expect(r2.opened.map((i) => i.id)).toEqual(["inc-002"]);
+    expect(r3.merged.map((i) => i.id)).toEqual(["inc-002"]);
+  });
+});

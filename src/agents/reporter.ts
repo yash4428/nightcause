@@ -86,6 +86,18 @@ export function buildReport(r: ReportInput): { markdown: string; short: string }
   const outages = r.events.filter((e) => e.event === "telemetry.down");
   if (outages.length > 0)
     wrong.push(`Prometheus could not be read ${outages.length} time(s); those watch ticks were skipped.`);
+  // Many incidents on one service in a night usually means a noisy rule, not that many outages.
+  const byRoot = new Map<string, string[]>();
+  for (const o of outcomes.values()) {
+    if (o.rootService) byRoot.set(o.rootService, [...(byRoot.get(o.rootService) ?? []), o.incidentId]);
+  }
+  for (const [svc, ids] of byRoot) {
+    if (ids.length >= 3) {
+      wrong.push(
+        `\`${svc}\` was blamed for ${ids.length} incidents (${ids.join(", ")}). That smells like a noisy alert rule rather than ${ids.length} separate outages; please check them before approving all ${ids.length} PRs.`,
+      );
+    }
+  }
 
   const needs: string[] = [];
   for (const o of outcomes.values()) {
@@ -205,7 +217,7 @@ export async function writeMorningReport(o: {
     main: await mainBranchStatus(o.sonar),
     llmCap: o.config.MAX_LLM_CALLS_PER_NIGHT,
   });
-  const path = join(o.root, "reports", `${o.day}.md`);
+  const path = join(resolve(o.root, o.config.REPORTS_DIR), `${o.day}.md`);
   mkdirSync(dirname(path), { recursive: true });
   writeFileSync(path, `${markdown}\n`);
   await postWebhook(o.config.NOTIFY_WEBHOOK_URL, short).catch(() => false);

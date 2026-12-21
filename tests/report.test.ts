@@ -200,3 +200,38 @@ describe("integrations used by the report", () => {
     expect(JSON.parse(body)).toEqual({ content: "hi", text: "hi" });
   });
 });
+
+describe("noisy rule warning", () => {
+  it("flags a service blamed for 3+ incidents in one night", () => {
+    const outcome = (id: string, root: string): ShiftEvent =>
+      ev(
+        "2026-12-21T17:30:00Z",
+        "outcome",
+        { incidentId: id },
+        {
+          incidentId: id,
+          outcome: "passed-first-try",
+          rootService: root,
+          confidence: "medium",
+          prNumber: 1,
+          attempts: 1,
+        },
+      );
+    const { markdown } = buildReport({
+      day: "d",
+      timeZone: "UTC",
+      events: [
+        ev("2026-12-21T17:00:00Z", "shift.start"),
+        outcome("inc-001", "shipping"),
+        outcome("inc-002", "shipping"),
+        outcome("inc-003", "shipping"),
+        outcome("inc-004", "payment"),
+      ],
+      chaos: [],
+      main: { gate: "OK", openIssues: 0 },
+      llmCap: 10,
+    });
+    expect(markdown).toContain("`shipping` was blamed for 3 incidents (inc-001, inc-002, inc-003)");
+    expect(markdown).not.toContain("`payment` was blamed");
+  });
+});

@@ -40,7 +40,7 @@ export const DEFAULT_RULES: WatcherRules = {
   errorRateThreshold: 0.05,
   minRequestRate: 0.05,
   latencyFactor: 3,
-  minLatencyMs: 200,
+  minLatencyMs: 1000,
   baselineWindowMs: 30 * 60_000,
   minBaselineSamples: 10,
   silentIntervals: 3,
@@ -190,12 +190,16 @@ export function tick(
   const merged: Incident[] = [];
   if (symptoms.length > 0) {
     const services = uniq(symptoms.map((s) => s.service));
-    const target = state.incidents.find(
-      (i) =>
-        i.status === "open" &&
-        overlaps(i.affectedServices, services) &&
-        now - (state.lastSymptomAt[i.id] ?? 0) <= rules.mergeWindowMs,
-    );
+    // Of the open incidents that overlap, merge into the one sharing the most services (newest on a tie).
+    const shared = (i: Incident) => i.affectedServices.filter((s) => services.includes(s)).length;
+    const target = state.incidents
+      .filter(
+        (i) =>
+          i.status === "open" &&
+          overlaps(i.affectedServices, services) &&
+          now - (state.lastSymptomAt[i.id] ?? 0) <= rules.mergeWindowMs,
+      )
+      .sort((a, b) => shared(b) - shared(a) || b.startedAt.localeCompare(a.startedAt))[0];
     if (target) {
       target.affectedServices = uniq([...target.affectedServices, ...services]);
       target.symptoms.push(...symptoms);

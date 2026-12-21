@@ -29,6 +29,7 @@ export const ConfigSchema = z.object({
   MAX_LLM_CALLS_PER_NIGHT: num(300),
   STATE_DIR: z.string().default("state"),
   RUNS_DIR: z.string().default("runs"),
+  REPORTS_DIR: z.string().default("reports"),
 });
 
 export type Config = z.infer<typeof ConfigSchema>;
