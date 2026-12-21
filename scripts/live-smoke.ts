@@ -26,8 +26,13 @@ const tick = () => watchOnce({ stateDir, prometheusUrl: config.PROMETHEUS_URL, l
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 setVariant(flagd, flag, "off");
-for (let i = 0; i < 4; i++) {
-  await tick();
+// Inject only into a healthy shop: three quiet ticks in a row, every service reporting, no incident open.
+let quiet = 0;
+for (let i = 0; quiet < 3; i++) {
+  if (i > 40) throw new Error("the shop never became healthy; not injecting");
+  const r = await tick();
+  const services = JSON.parse(JSON.stringify(r)) as { open: unknown[] };
+  quiet = services.open.length === 0 && r.opened.length === 0 ? quiet + 1 : 0;
   await wait(30_000);
 }
 log("smoke.inject", `${flag}=${variant}`);
