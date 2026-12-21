@@ -25,6 +25,8 @@ export interface LoggerOptions {
   now?: () => Date;
   /** File name for the human-readable log (the chaos runner uses chaos.log). */
   textFile?: string;
+  /** The shift's folder name; a restarted process passes the day its shift started, so one night stays in one folder. */
+  day?: string;
 }
 
 /** Date and time parts in the shift's time zone. */
@@ -59,7 +61,7 @@ export class Logger {
     this.now = opts.now ?? (() => new Date());
     this.secrets = opts.secrets ?? [];
     this.textFile = opts.textFile ?? "night-shift.log";
-    this.day = zonedParts(this.now(), opts.timeZone).day;
+    this.day = opts.day ?? zonedParts(this.now(), opts.timeZone).day;
     this.dir = join(opts.runsDir, this.day);
     mkdirSync(this.dir, { recursive: true });
   }

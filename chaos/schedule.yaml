@@ -1,0 +1,43 @@
+# The public fault schedule for a night shift. Incidents on the OpenTelemetry Demo are injected ON PURPOSE, at these
+# offsets from the moment `npm run chaos` starts, using the demo's own flagd fault flags. The agents never read this
+# file; they only see telemetry. Compare runs/<date>/chaos.log (what was injected) with night-shift.log (what the
+# agents found). Flag names and variants are checked against the demo's src/flagd/demo.flagd.json at runtime.
+#
+# Seven incidents over seven hours, different root services, at least one cascading failure (paymentFailure) and
+# latency-only ones (imageSlowLoad, productCatalogLockContention). Each fault is followed by recovery time.
+faults:
+  - at: 20m
+    flag: paymentFailure
+    variant: "100%"
+    for: 25m
+    expect: errors in payment, cascading to checkout and frontend
+  - at: 75m
+    flag: cartFailure
+    variant: "100%"
+    for: 25m
+    expect: errors in cart
+  - at: 130m
+    flag: imageSlowLoad
+    variant: 5sec
+    for: 25m
+    expect: latency only, image-provider behind the proxy
+  - at: 185m
+    flag: adFailure
+    variant: "on"
+    for: 25m
+    expect: errors in ad (partial)
+  - at: 240m
+    flag: recommendationCacheFailure
+    variant: "on"
+    for: 25m
+    expect: recommendation slows and fails as its cache leaks
+  - at: 295m
+    flag: paymentUnreachable
+    variant: "on"
+    for: 25m
+    expect: checkout cannot reach payment; payment goes quiet
+  - at: 350m
+    flag: productCatalogLockContention
+    variant: "on"
+    for: 25m
+    expect: latency only, product-catalog database lock contention
