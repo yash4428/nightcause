@@ -18,7 +18,17 @@ export interface SonarApi {
   analysedCommit(prNumber: number): Promise<string | undefined>;
   gate(target: SonarTarget): Promise<SonarGate | undefined>;
   issues(target: SonarTarget): Promise<SonarIssue[]>;
+  /** False when no SonarQube Cloud project is configured: the Gatekeeper then asks a human instead of waiting. */
+  readonly configured?: boolean;
 }
+
+/** Stand-in when SONAR_PROJECT_KEY is empty, so the shift keeps running and every PR is marked needs-human. */
+export const UNCONFIGURED_SONAR: SonarApi = {
+  configured: false,
+  analysedCommit: async () => undefined,
+  gate: async () => undefined,
+  issues: async () => [],
+};
 
 export interface SonarConfig {
   host: string;

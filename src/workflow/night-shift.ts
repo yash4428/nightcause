@@ -21,7 +21,7 @@ import { FalkorGraphStore } from "../graph/falkor-store.js";
 import { MemoryGraphStore } from "../graph/memory-store.js";
 import { OctokitGitHub, githubToken, type GitHubApi } from "../integrations/github.js";
 import { Budget, OmegaLlm, type Llm } from "../integrations/llm.js";
-import { SonarCloud, type SonarApi } from "../integrations/sonar.js";
+import { SonarCloud, UNCONFIGURED_SONAR, type SonarApi } from "../integrations/sonar.js";
 import { runTirion } from "../integrations/tirion.js";
 import { Logger, zonedParts } from "../log/logger.js";
 import { EffectsStore } from "../state/effects.js";
@@ -179,11 +179,19 @@ export async function main(argv = process.argv): Promise<void> {
     log("config.missing", `GitHub unavailable: ${(err as Error).message}`);
     throw err;
   }
-  const sonar: SonarApi = new SonarCloud({
-    host: config.SONAR_HOST,
-    projectKey: config.SONAR_PROJECT_KEY,
-    token: config.SONAR_TOKEN,
-  });
+  let sonar: SonarApi = UNCONFIGURED_SONAR;
+  if (config.SONAR_PROJECT_KEY) {
+    sonar = new SonarCloud({
+      host: config.SONAR_HOST,
+      projectKey: config.SONAR_PROJECT_KEY,
+      token: config.SONAR_TOKEN,
+    });
+  } else {
+    log(
+      "fallback",
+      "SONAR_PROJECT_KEY is not set: every PR will wait for a human instead of the quality gate",
+    );
+  }
 
   const deps: PipelineDeps = {
     journal: openJournal(join(stateDir, "journal.jsonl")),
@@ -267,7 +275,12 @@ export async function main(argv = process.argv): Promise<void> {
     "shift time is over; finishing the incident in progress, then writing the morning report",
   );
   await working;
-  const report = await writeMorningReport({ day: logger.day, root, config, sonar });
+  const report = await writeMorningReport({
+    day: logger.day,
+    root,
+    config,
+    sonar: sonar.configured === false ? undefined : sonar,
+  });
   log("report.written", `morning report written: ${report.path}`);
   await graph.close();
   log("shift.end", `night shift ended after ${((Date.now() - startedAt) / 3_600_000).toFixed(2)} h`);

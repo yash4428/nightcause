@@ -67,6 +67,7 @@ const statusOf = (d: GateDecision): GateStatus =>
 
 /** Wait until SonarQube Cloud has analysed `sha` for this PR, then read its gate. */
 export async function awaitGate(pr: PullRequestRef, deps: GatekeeperDeps): Promise<SonarGate | "TIMEOUT"> {
+  if (deps.sonar.configured === false) return "NONE";
   const sleep = deps.sleep ?? ((ms: number) => new Promise((r) => setTimeout(r, ms)));
   const deadline = Date.now() + (deps.waitMs ?? 20 * 60_000);
   for (;;) {
