@@ -11,6 +11,8 @@ import {
 } from "../src/agents/watcher-rules.js";
 
 const MIN = 60_000;
+/** The original single-tick rules; the hold-for-two-ticks behaviour has its own tests below. */
+const R = { ...DEFAULT_RULES, holdTicks: 1, minBaselineSamples: 5 };
 const T0 = Date.parse("2026-12-21T00:00:00Z");
 const healthy = (service: string, p95Ms = 100): ServiceSample => ({
   service,
@@ -28,6 +30,7 @@ function warmUp(services: string[], ticks = 6): { state: WatcherState; now: numb
       services.map((s) => healthy(s)),
       state,
       now,
+      R,
     ).state;
     now += 2 * MIN;
   }
@@ -41,52 +44,57 @@ describe("median and baseline", () => {
   });
   it("needs enough healthy samples before a baseline exists", () => {
     const { state, now } = warmUp(["cart"], 4);
-    expect(baselineP95(state, "cart", now, DEFAULT_RULES)).toBeNull();
+    expect(baselineP95(state, "cart", now, R)).toBeNull();
     const more = warmUp(["cart"], 6);
-    expect(baselineP95(more.state, "cart", more.now, DEFAULT_RULES)).toBe(100);
+    expect(baselineP95(more.state, "cart", more.now, R)).toBe(100);
   });
   it("forgets samples older than the 30-minute window", () => {
     const { state, now } = warmUp(["cart"], 6);
-    expect(baselineP95(state, "cart", now + 40 * MIN, DEFAULT_RULES)).toBeNull();
+    expect(baselineP95(state, "cart", now + 40 * MIN, R)).toBeNull();
   });
 });
 
 describe("detect", () => {
   it("flags an error rate above 5%, but not on negligible traffic", () => {
     const { state, now } = warmUp(["payment"]);
-    const busy = detect([{ service: "payment", requestRate: 1, errorRate: 0.2, p95Ms: 100 }], state, now);
+    const busy = detect([{ service: "payment", requestRate: 1, errorRate: 0.2, p95Ms: 100 }], state, now, R);
     expect(busy).toEqual([expect.objectContaining({ service: "payment", kind: "error_rate", value: 0.2 })]);
-    const quiet = detect([{ service: "payment", requestRate: 0.01, errorRate: 1, p95Ms: 100 }], state, now);
+    const quiet = detect(
+      [{ service: "payment", requestRate: 0.01, errorRate: 1, p95Ms: 100 }],
+      state,
+      now,
+      R,
+    );
     expect(quiet).toEqual([]);
   });
 
   it("flags p95 above 3x baseline and above the floor", () => {
     const { state, now } = warmUp(["shipping"]);
-    const slow = detect([healthy("shipping", 5000)], state, now);
+    const slow = detect([healthy("shipping", 5000)], state, now, R);
     expect(slow).toEqual([expect.objectContaining({ kind: "latency", value: 5000, threshold: 300 })]);
-    expect(detect([healthy("shipping", 290)], state, now)).toEqual([]);
+    expect(detect([healthy("shipping", 290)], state, now, R)).toEqual([]);
   });
 
   it("does not flag latency for a fast service that wobbles under the floor", () => {
     let state = emptyState();
     let now = T0;
     for (let i = 0; i < 6; i++) {
-      state = tick([healthy("currency", 2)], state, now).state;
+      state = tick([healthy("currency", 2)], state, now, R).state;
       now += 2 * MIN;
     }
-    expect(detect([healthy("currency", 9)], state, now)).toEqual([]);
+    expect(detect([healthy("currency", 9)], state, now, R)).toEqual([]);
   });
 
   it("flags a known service that stops reporting for 3 intervals", () => {
     let { state, now } = warmUp(["cart", "email"]);
     const silentEmail = [healthy("cart"), { service: "email", requestRate: 0, errorRate: 0, p95Ms: null }];
-    const r1 = tick(silentEmail, state, now);
-    const r2 = tick(silentEmail, r1.state, now + 2 * MIN);
+    const r1 = tick(silentEmail, state, now, R);
+    const r2 = tick(silentEmail, r1.state, now + 2 * MIN, R);
     expect(r1.symptoms).toEqual([]);
     expect(r2.symptoms).toEqual([]);
     state = r2.state;
     now += 4 * MIN;
-    expect(detect(silentEmail, state, now)).toEqual([
+    expect(detect(silentEmail, state, now, R)).toEqual([
       expect.objectContaining({ service: "email", kind: "silent", value: 3 }),
     ]);
   });
@@ -100,7 +108,7 @@ describe("tick: grouping, dedup, closing", () => {
 
   it("groups one tick's symptoms into one incident with readable evidence", () => {
     const { state, now } = warmUp(["cart", "checkout", "payment", "frontend"]);
-    const r = tick(broken(["payment", "checkout", "frontend"]), state, now);
+    const r = tick(broken(["payment", "checkout", "frontend"]), state, now, R);
     expect(r.opened).toHaveLength(1);
     expect(r.opened[0]).toMatchObject({
       id: "inc-001",
@@ -112,8 +120,8 @@ describe("tick: grouping, dedup, closing", () => {
 
   it("merges overlapping symptoms within 15 minutes instead of opening a new incident", () => {
     const { state, now } = warmUp(["cart", "checkout", "payment", "frontend"]);
-    const r1 = tick(broken(["payment"]), state, now);
-    const r2 = tick(broken(["payment", "checkout"]), r1.state, now + 2 * MIN);
+    const r1 = tick(broken(["payment"]), state, now, R);
+    const r2 = tick(broken(["payment", "checkout"]), r1.state, now + 2 * MIN, R);
     expect(r2.opened).toEqual([]);
     expect(r2.merged.map((i) => i.id)).toEqual(["inc-001"]);
     expect(r2.state.incidents[0]!.affectedServices).toEqual(["checkout", "payment"]);
@@ -121,30 +129,30 @@ describe("tick: grouping, dedup, closing", () => {
 
   it("opens a new incident for unrelated services", () => {
     const { state, now } = warmUp(["cart", "checkout", "payment", "frontend"]);
-    const r1 = tick(broken(["payment"]), state, now);
-    const r2 = tick(broken(["cart"]), r1.state, now + 2 * MIN);
+    const r1 = tick(broken(["payment"]), state, now, R);
+    const r2 = tick(broken(["cart"]), r1.state, now + 2 * MIN, R);
     expect(r2.opened.map((i) => i.id)).toEqual(["inc-002"]);
   });
 
   it("opens a new incident on the same service after the 15-minute merge window", () => {
     const { state, now } = warmUp(["cart", "checkout", "payment", "frontend"]);
-    const r1 = tick(broken(["payment"]), state, now);
-    const r2 = tick(broken(["payment"]), r1.state, now + 20 * MIN);
+    const r1 = tick(broken(["payment"]), state, now, R);
+    const r2 = tick(broken(["payment"]), r1.state, now + 20 * MIN, R);
     expect(r2.opened.map((i) => i.id)).toEqual(["inc-002"]);
   });
 
   it("closes an incident after 3 healthy intervals in a row, and a relapse resets the count", () => {
     const { state, now } = warmUp(["cart", "checkout", "payment", "frontend"]);
-    let s = tick(broken(["payment"]), state, now).state;
+    let s = tick(broken(["payment"]), state, now, R).state;
     const ok = broken([]);
-    s = tick(ok, s, now + 2 * MIN).state;
-    s = tick(ok, s, now + 4 * MIN).state;
-    s = tick(broken(["payment"]), s, now + 6 * MIN).state; // relapse
+    s = tick(ok, s, now + 2 * MIN, R).state;
+    s = tick(ok, s, now + 4 * MIN, R).state;
+    s = tick(broken(["payment"]), s, now + 6 * MIN, R).state; // relapse
     expect(s.incidents[0]!.healthyIntervals).toBe(0);
-    let r = tick(ok, s, now + 8 * MIN);
-    r = tick(ok, r.state, now + 10 * MIN);
+    let r = tick(ok, s, now + 8 * MIN, R);
+    r = tick(ok, r.state, now + 10 * MIN, R);
     expect(r.closed).toEqual([]);
-    r = tick(ok, r.state, now + 12 * MIN);
+    r = tick(ok, r.state, now + 12 * MIN, R);
     expect(r.closed.map((i) => i.id)).toEqual(["inc-001"]);
     expect(r.state.incidents[0]!.status).toBe("closed");
   });
@@ -152,7 +160,62 @@ describe("tick: grouping, dedup, closing", () => {
   it("does not let an incident raise its own latency baseline", () => {
     const { state, now } = warmUp(["shipping"]);
     let s = state;
-    for (let i = 0; i < 10; i++) s = tick([healthy("shipping", 5000)], s, now + i * 2 * MIN).state;
-    expect(baselineP95(s, "shipping", now + 18 * MIN, DEFAULT_RULES)).toBe(100);
+    for (let i = 0; i < 10; i++) s = tick([healthy("shipping", 5000)], s, now + i * 2 * MIN, R).state;
+    expect(baselineP95(s, "shipping", now + 18 * MIN, R)).toBe(100);
+  });
+});
+
+describe("hold for two ticks (default rules)", () => {
+  const svc = ["cart", "payment"];
+  const warm = () => {
+    let state = emptyState();
+    let now = T0;
+    for (let i = 0; i < 12; i++) {
+      state = tick(
+        svc.map((s) => healthy(s)),
+        state,
+        now,
+      ).state;
+      now += MIN;
+    }
+    return { state, now };
+  };
+
+  it("ignores a one-tick latency blip (the 255 ms shipping spike seen in rehearsal)", () => {
+    const { state, now } = warm();
+    const spike = tick([healthy("cart"), healthy("payment", 400)], state, now);
+    expect(spike.opened).toEqual([]);
+    const after = tick(
+      svc.map((s) => healthy(s)),
+      spike.state,
+      now + MIN,
+    );
+    expect(after.opened).toEqual([]);
+  });
+
+  it("opens the incident when the symptom holds for a second tick", () => {
+    const { state, now } = warm();
+    const broken = [healthy("cart"), { service: "payment", requestRate: 1, errorRate: 0.9, p95Ms: 100 }];
+    const first = tick(broken, state, now);
+    expect(first.opened).toEqual([]);
+    const second = tick(broken, first.state, now + MIN);
+    expect(second.opened.map((i) => i.affectedServices)).toEqual([["payment"]]);
+  });
+
+  it("needs 10 baseline samples before the latency rule can fire", () => {
+    let state = emptyState();
+    let now = T0;
+    for (let i = 0; i < 9; i++) {
+      state = tick([healthy("cart")], state, now).state;
+      now += MIN;
+    }
+    expect(detect([healthy("cart", 5000)], state, now)).toEqual([]);
+  });
+
+  it("reads state files written before streaks existed", () => {
+    const { state, now } = warm();
+    const old = { ...state } as Partial<typeof state>;
+    delete old.streaks;
+    expect(() => tick([healthy("cart")], old as typeof state, now)).not.toThrow();
   });
 });

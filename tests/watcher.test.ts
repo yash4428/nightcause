@@ -43,6 +43,8 @@ describe("watchOnce", () => {
     await watchOnce(deps);
     errors.payment = 0.5;
     t += 120_000;
+    expect((await watchOnce(deps)).opened).toEqual([]); // one bad tick is not yet an incident
+    t += 120_000;
     const r = await watchOnce(deps);
     expect(r.opened.map((i) => i.id)).toEqual(["inc-001"]);
     expect(loadWatcherState(stateDir).incidents[0]?.affectedServices).toEqual(["payment"]);

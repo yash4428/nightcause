@@ -5,3 +5,6 @@ reports
 coverage
 package-lock.json
 LICENSE
+state-rehearsal
+runs-rehearsal
+runs-smoke

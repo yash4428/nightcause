@@ -6,7 +6,7 @@
  *   latency     p95 above LATENCY_FACTOR × the service's rolling 30-minute p95 baseline
  *   silent      a service that reported before sends nothing for SILENT_INTERVALS intervals in a row
  * Symptoms from one tick form one group; a group merges into an open incident on overlapping services seen within
- * MERGE_WINDOW_MS, otherwise it opens a new incident. An incident closes after CLOSE_AFTER_HEALTHY healthy ticks.
+ * MERGE_WINDOW_MS, otherwise it opens a new incident. Error and latency symptoms must hold for 2 ticks first. An incident closes after CLOSE_AFTER_HEALTHY healthy ticks.
  */
 import type { Incident, Symptom } from "../types.js";
 
@@ -30,6 +30,8 @@ export interface WatcherRules {
   /** Baseline samples needed before the latency rule may fire. */
   minBaselineSamples: number;
   silentIntervals: number;
+  /** Ticks in a row an error or latency symptom must hold before it counts. */
+  holdTicks: number;
   mergeWindowMs: number;
   closeAfterHealthy: number;
 }
@@ -40,8 +42,9 @@ export const DEFAULT_RULES: WatcherRules = {
   latencyFactor: 3,
   minLatencyMs: 200,
   baselineWindowMs: 30 * 60_000,
-  minBaselineSamples: 5,
+  minBaselineSamples: 10,
   silentIntervals: 3,
+  holdTicks: 2,
   mergeWindowMs: 15 * 60_000,
   closeAfterHealthy: 3,
 };
@@ -57,6 +60,8 @@ export interface WatcherState {
   incidents: Incident[];
   /** Last time each open incident had a symptom, for the merge window. */
   lastSymptomAt: Record<string, number>;
+  /** Consecutive ticks each `<service>:<kind>` symptom has held (missing in state files from older versions). */
+  streaks?: Record<string, number>;
 }
 
 export const emptyState = (): WatcherState => ({
@@ -156,9 +161,18 @@ export function tick(
   now: number,
   rules: WatcherRules = DEFAULT_RULES,
 ): TickResult {
-  const symptoms = detect(samples, prev, now, rules);
-  const symptomatic = new Set(symptoms.map((s) => s.service));
+  const raw = detect(samples, prev, now, rules);
+  const symptomatic = new Set(raw.map((s) => s.service));
   const state: WatcherState = structuredClone(prev);
+  // A symptom counts only after holding for `holdTicks` ticks in a row, so a one-tick blip is not an incident.
+  // A silent service has already been quiet for `silentIntervals` ticks, so it needs no extra hold.
+  const streaks: Record<string, number> = {};
+  for (const s of raw)
+    streaks[`${s.service}:${s.kind}`] = (prev.streaks?.[`${s.service}:${s.kind}`] ?? 0) + 1;
+  state.streaks = streaks;
+  const symptoms = raw.filter(
+    (s) => s.kind === "silent" || streaks[`${s.service}:${s.kind}`]! >= rules.holdTicks,
+  );
 
   // Baselines learn only from healthy samples, so an incident does not raise its own threshold.
   for (const s of samples) {
