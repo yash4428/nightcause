@@ -12,7 +12,7 @@ import { execFile } from "node:child_process";
 import { join } from "node:path";
 import { promisify } from "node:util";
 import type { GitHubApi, PullRequestRef } from "../integrations/github.js";
-import { branchFor, changedFiles, commitAndPush, discard, ensureWorktree, git } from "../integrations/git.js";
+import { branchFor, changedFiles, discard, ensureWorktree, git, pushBranch } from "../integrations/git.js";
 import { quoted } from "../integrations/llm.js";
 import type { TirionRunner } from "../integrations/tirion.js";
 import { effectKey, type EffectsStore } from "../state/effects.js";
@@ -165,9 +165,9 @@ export function prBody(d: Diagnosis, r: Remediation): string {
 export async function openPr(d: Diagnosis, r: Remediation, deps: FixerDeps): Promise<PullRequestRef> {
   const dir = await ensureWorktree(deps.repoRoot, deps.worktreesDir, d.incidentId);
   const branch = branchFor(d.incidentId);
-  await deps.effects.once(effectKey(d.incidentId, "push", r.attempt), async () =>
-    commitAndPush(dir, `chore: night shift ${d.incidentId}`, branch),
-  );
+  // Pushing the same commits twice is harmless, so a push is not skipped on replay: the ledger only records it.
+  const sha = await pushBranch(dir, branch);
+  deps.effects.record(effectKey(d.incidentId, "push", r.attempt), sha, "ran");
   const { result, via } = await deps.effects.once(
     effectKey(d.incidentId, "open_pr", r.attempt),
     async () => {
@@ -188,5 +188,6 @@ export async function openPr(d: Diagnosis, r: Remediation, deps: FixerDeps): Pro
   deps.onNote?.(
     `PR #${result.number} ${via === "ran" ? "opened/updated" : `already there (${via})`}: ${result.url}`,
   );
-  return result;
+  // The gate must be read for exactly the commit we pushed (GitHub's view of the head can lag behind a push).
+  return { ...result, headSha: sha };
 }

@@ -49,10 +49,13 @@ export async function ensureWorktree(
 /** Files changed in the worktree compared with origin/main (committed or not), and untracked files. */
 export async function changedFiles(dir: string): Promise<string[]> {
   const committed = await git(dir, ["diff", "--name-only", "origin/main...HEAD"]);
-  const pending = await git(dir, ["status", "--porcelain", "--untracked-files=all"]);
+  // Not trimmed: each porcelain line starts with a two-character status that may begin with a space.
+  const { stdout: pending } = await exec("git", ["status", "--porcelain", "--untracked-files=all"], {
+    cwd: dir,
+  });
   const fromStatus = pending
     .split("\n")
-    .filter(Boolean)
+    .filter((l) => l.length > 3)
     .map((l) => l.slice(3).replace(/^.* -> /, ""));
   return [...new Set([...committed.split("\n").filter(Boolean), ...fromStatus])]
     .filter((f) => f !== "node_modules")
@@ -66,11 +69,8 @@ export async function discard(dir: string, paths: string[]): Promise<void> {
   await git(dir, ["clean", "-fd", "--", ...paths]).catch(() => undefined);
 }
 
-/** Commit everything pending (if anything) and push the branch. Returns the new HEAD sha. */
-export async function commitAndPush(dir: string, message: string, branch: string): Promise<string> {
-  await git(dir, ["add", "-A", "--", ".", ":!node_modules"]);
-  const staged = await git(dir, ["diff", "--cached", "--name-only"]);
-  if (staged) await git(dir, ["commit", "-q", "-m", message]);
+/** Push the branch (the Fixer commits only allowlisted paths beforehand). Returns the pushed HEAD sha. */
+export async function pushBranch(dir: string, branch: string): Promise<string> {
   await git(dir, ["push", "-q", "-u", "origin", branch]);
   return git(dir, ["rev-parse", "HEAD"]);
 }
