@@ -8,3 +8,5 @@ state/
 .DS_Store
 *.log.tmp
 runs-smoke/
+state-rehearsal/
+runs-rehearsal/
