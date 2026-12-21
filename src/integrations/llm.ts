@@ -106,10 +106,11 @@ export function quoted(label: string, text: string): string {
 
 /** Pull the first JSON object out of a model reply. */
 export function parseJsonObject<T>(text: string): T | undefined {
-  const m = /\{[\s\S]*\}/.exec(text);
-  if (!m) return undefined;
+  const start = text.indexOf("{");
+  const end = text.lastIndexOf("}");
+  if (start === -1 || end <= start) return undefined;
   try {
-    return JSON.parse(m[0]) as T;
+    return JSON.parse(text.slice(start, end + 1)) as T;
   } catch {
     return undefined;
   }

@@ -147,7 +147,7 @@ export function detect(
 }
 
 const overlaps = (a: string[], b: string[]) => a.some((x) => b.includes(x));
-const uniq = (xs: string[]) => [...new Set(xs)].sort();
+const uniq = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
 
 /** Apply one tick: detect, update baselines and silence counters, group, merge, open and close incidents. */
 export function tick(

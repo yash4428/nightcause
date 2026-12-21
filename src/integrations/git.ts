@@ -59,7 +59,7 @@ export async function changedFiles(dir: string): Promise<string[]> {
     .map((l) => l.slice(3).replace(/^.* -> /, ""));
   return [...new Set([...committed.split("\n").filter(Boolean), ...fromStatus])]
     .filter((f) => f !== "node_modules")
-    .sort();
+    .sort((a, b) => a.localeCompare(b));
 }
 
 /** Undo uncommitted changes to the given paths (tracked files restored, new files removed). */

@@ -55,7 +55,7 @@ export function toSamples(
 ): ServiceSample[] {
   const names = new Set([...rate.keys(), ...known]);
   const out: ServiceSample[] = [];
-  for (const service of [...names].sort()) {
+  for (const service of [...names].sort((a, b) => a.localeCompare(b))) {
     if (NON_CANDIDATES.has(service)) continue;
     const r = rate.get(service) ?? 0;
     const e = errors.get(service) ?? 0;

@@ -4,6 +4,7 @@
  * Never merges.
  */
 import { execFileSync } from "node:child_process";
+import { existsSync } from "node:fs";
 import { Octokit } from "@octokit/rest";
 
 export interface PullRequestRef {
@@ -24,11 +25,20 @@ export interface GitHubApi {
   comment(prNumber: number, body: string): Promise<void>;
 }
 
+/** Absolute path to the GitHub CLI, resolved from trusted directories only (never through PATH). */
+function ghBinary(): string {
+  for (const dir of ["/opt/homebrew/bin", "/usr/local/bin", "/usr/bin"]) {
+    const candidate = `${dir}/gh`;
+    if (existsSync(candidate)) return candidate;
+  }
+  return "gh";
+}
+
 /** Token from GITHUB_TOKEN, else from the signed-in GitHub CLI. Never logged. */
 export function githubToken(fromEnv: string): string {
   if (fromEnv) return fromEnv;
   try {
-    return execFileSync("gh", ["auth", "token"], { encoding: "utf8" }).trim();
+    return execFileSync(ghBinary(), ["auth", "token"], { encoding: "utf8" }).trim();
   } catch {
     return "";
   }

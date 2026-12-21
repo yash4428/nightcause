@@ -193,6 +193,9 @@ export async function writeMorningReport(o: {
   config: Config;
   sonar?: SonarApi;
 }): Promise<{ path: string; short: string }> {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(o.day) || Number.isNaN(Date.parse(`${o.day}T00:00:00Z`))) {
+    throw new Error(`invalid report day (expected YYYY-MM-DD): ${o.day}`);
+  }
   const runsDir = resolve(o.root, o.config.RUNS_DIR);
   const { markdown, short } = buildReport({
     day: o.day,

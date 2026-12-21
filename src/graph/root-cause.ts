@@ -37,7 +37,7 @@ export function badnessOf(symptoms: Symptom[], service: string): number {
 }
 
 export async function rankRootCauses(graph: GraphStore, symptoms: Symptom[]): Promise<RootCauseResult> {
-  const unhealthy = [...new Set(symptoms.map((s) => s.service))].sort();
+  const unhealthy = [...new Set(symptoms.map((s) => s.service))].sort((a, b) => a.localeCompare(b));
   const known = new Set((await graph.edges()).flatMap((e) => [e.caller, e.callee]));
   const deps = new Map<string, string[]>();
   for (const s of unhealthy) deps.set(s, await graph.dependenciesOf(s));

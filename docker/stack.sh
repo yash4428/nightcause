@@ -6,7 +6,7 @@ set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(cd "$HERE/.." && pwd)"
-if [ -f "$ROOT/.env" ]; then
+if [[ -f "$ROOT/.env" ]]; then
   # shellcheck disable=SC1091
   set -a && . "$ROOT/.env" && set +a
 fi
@@ -17,7 +17,7 @@ DEMO="$(cd "$ROOT" && cd "${DEMO_REPO_PATH:-../graphhacks/opentelemetry-demo}" &
 export ENVOY_PORT="${NIGHT_SHIFT_ENVOY_PORT:-8081}"
 
 ENV_FILES=(--env-file "$DEMO/.env")
-[ -f "$DEMO/.env.override" ] && ENV_FILES+=(--env-file "$DEMO/.env.override")
+[[ -f "$DEMO/.env.override" ]] && ENV_FILES+=(--env-file "$DEMO/.env.override")
 
 compose() {
   docker compose --project-directory "$DEMO" "${ENV_FILES[@]}" \

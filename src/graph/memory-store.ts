@@ -17,7 +17,7 @@ export function walk(start: string, next: (n: string) => string[], depth: number
     frontier = nextFrontier;
   }
   seen.delete(start);
-  return [...seen].sort();
+  return [...seen].sort((a, b) => a.localeCompare(b));
 }
 
 export class MemoryGraphStore implements GraphStore {

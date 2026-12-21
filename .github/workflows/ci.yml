@@ -19,7 +19,7 @@ jobs:
         with:
           node-version: 22.18
           cache: npm
-      - run: npm ci
+      - run: npm ci --ignore-scripts
       - run: npm run lint
       - run: npm run typecheck
       # The FalkorDB suite skips itself when no FalkorDB is reachable; everything else runs.
