@@ -7,3 +7,4 @@ dist/
 state/
 .DS_Store
 *.log.tmp
+runs-smoke/
