@@ -220,6 +220,66 @@ describe("hold for two ticks (default rules)", () => {
   });
 });
 
+describe("per-endpoint error rate (cartFailure case)", () => {
+  // cartFailure fails only cart's EmptyCart endpoint: ~0.12 of ~9 rps, a 1.3% service error rate.
+  const cart = {
+    service: "cart",
+    requestRate: 9,
+    errorRate: 0.013,
+    p95Ms: 100,
+    endpoints: [
+      { name: "ListCart", requestRate: 8.88, errorRate: 0 },
+      { name: "EmptyCart", requestRate: 0.12, errorRate: 1 },
+    ],
+  };
+
+  it("opens an incident after 2 ticks and the evidence names the endpoint", () => {
+    let state = emptyState();
+    let now = T0;
+    for (let i = 0; i < 12; i++) {
+      state = tick([healthy("cart")], state, now).state;
+      now += MIN;
+    }
+    const first = tick([cart], state, now);
+    expect(first.symptoms).toEqual([]);
+    expect(first.opened).toEqual([]);
+    const second = tick([cart], first.state, now + MIN);
+    expect(second.symptoms).toEqual([
+      expect.objectContaining({
+        service: "cart",
+        kind: "error_rate",
+        value: 1,
+        threshold: DEFAULT_RULES.endpointErrorRateThreshold,
+        endpoint: "EmptyCart",
+      }),
+    ]);
+    expect(second.opened.map((i) => i.affectedServices)).toEqual([["cart"]]);
+    expect(second.opened[0]!.evidence).toEqual(["cart error_rate=1 (threshold 0.5) on EmptyCart"]);
+  });
+
+  it("ignores an endpoint below the minimum request rate", () => {
+    const { state, now } = warmUp(["cart"]);
+    const quiet = {
+      ...cart,
+      endpoints: [{ name: "EmptyCart", requestRate: 0.01, errorRate: 1 }],
+    };
+    expect(detect([quiet], state, now, R)).toEqual([]);
+  });
+
+  it("reports one symptom when service-level and endpoint rules both fire", () => {
+    const { state, now } = warmUp(["cart"]);
+    const broken = {
+      ...cart,
+      requestRate: 9,
+      errorRate: 0.5,
+      endpoints: [{ name: "EmptyCart", requestRate: 0.12, errorRate: 1 }],
+    };
+    expect(detect([broken], state, now, R)).toEqual([
+      expect.objectContaining({ service: "cart", kind: "error_rate", value: 0.5 }),
+    ]);
+  });
+});
+
 describe("latency floor and merge target", () => {
   it("does not open an incident for a sub-second p95 jump, even far above baseline", () => {
     let state = emptyState();

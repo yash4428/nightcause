@@ -9,6 +9,8 @@ export interface Symptom {
   value: number;
   /** The threshold or baseline it was compared with. */
   threshold: number;
+  /** Span name when an error_rate symptom comes from the per-endpoint rule rather than the service level. */
+  endpoint?: string;
   observedAt: string;
 }
 

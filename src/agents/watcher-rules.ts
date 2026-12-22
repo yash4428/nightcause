@@ -2,7 +2,8 @@
  * The Watcher's detection rules, as pure functions over per-service telemetry samples.
  *
  * Rules (explainable, no ML):
- *   error_rate  error rate over the window above ERROR_RATE_THRESHOLD (with a minimum request rate)
+ *   error_rate  error rate over the window above ERROR_RATE_THRESHOLD (with a minimum request rate), or one
+ *               endpoint above ENDPOINT_ERROR_RATE_THRESHOLD when the service-level rate stays below it
  *   latency     p95 above LATENCY_FACTOR × the service's rolling 30-minute p95 baseline
  *   silent      a service that reported before sends nothing for SILENT_INTERVALS intervals in a row
  * Symptoms from one tick form one group; a group merges into an open incident on overlapping services seen within
@@ -18,10 +19,14 @@ export interface ServiceSample {
   errorRate: number;
   /** p95 latency in ms over the window; null when there were no requests. */
   p95Ms: number | null;
+  /** Per-endpoint rates (span names), when telemetry reported them. */
+  endpoints?: { name: string; requestRate: number; errorRate: number }[];
 }
 
 export interface WatcherRules {
   errorRateThreshold: number;
+  /** One endpoint above this fraction fails its service even when the service-level rate looks fine. */
+  endpointErrorRateThreshold: number;
   minRequestRate: number;
   latencyFactor: number;
   /** p95 must also exceed this, so a 2 ms → 7 ms wobble is not an incident. */
@@ -38,6 +43,7 @@ export interface WatcherRules {
 
 export const DEFAULT_RULES: WatcherRules = {
   errorRateThreshold: 0.05,
+  endpointErrorRateThreshold: 0.5,
   minRequestRate: 0.05,
   latencyFactor: 3,
   minLatencyMs: 1000,
@@ -110,7 +116,8 @@ export function detect(
   const reporting = new Set(samples.filter((s) => s.requestRate > 0).map((s) => s.service));
 
   for (const s of samples) {
-    if (s.requestRate >= rules.minRequestRate && s.errorRate > rules.errorRateThreshold) {
+    const serviceError = s.requestRate >= rules.minRequestRate && s.errorRate > rules.errorRateThreshold;
+    if (serviceError) {
       out.push({
         service: s.service,
         kind: "error_rate",
@@ -118,6 +125,22 @@ export function detect(
         threshold: rules.errorRateThreshold,
         observedAt: at,
       });
+    } else {
+      // One broken endpoint can hide under a healthy service-level rate (cartFailure: ~1.3% overall).
+      const worst = (s.endpoints ?? [])
+        .filter(
+          (e) => e.requestRate >= rules.minRequestRate && e.errorRate > rules.endpointErrorRateThreshold,
+        )
+        .sort((a, b) => b.errorRate - a.errorRate)[0];
+      if (worst)
+        out.push({
+          service: s.service,
+          kind: "error_rate",
+          value: worst.errorRate,
+          threshold: rules.endpointErrorRateThreshold,
+          endpoint: worst.name,
+          observedAt: at,
+        });
     }
     const base = baselineP95(state, s.service, now, rules);
     if (
@@ -213,7 +236,9 @@ export function tick(
         affectedServices: services,
         symptoms,
         evidence: symptoms.map(
-          (s) => `${s.service} ${s.kind}=${round(s.value)} (threshold ${round(s.threshold)})`,
+          (s) =>
+            `${s.service} ${s.kind}=${round(s.value)} (threshold ${round(s.threshold)})` +
+            (s.endpoint ? ` on ${s.endpoint}` : ""),
         ),
         status: "open",
         healthyIntervals: 0,
