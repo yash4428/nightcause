@@ -1,0 +1,87 @@
+{"ts":"2026-12-22T06:42:20.452Z","agent":"shift","event":"shift.start","data":{"message":"night shift started; ends 2026-12-22T07:42:20.450Z; watching every 120 s","endsAt":1797925340450,"pid":64265}}
+{"ts":"2026-12-22T06:42:20.633Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T06:42:33.705Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED by hand paymentFailure=100% (was off)","index":"manual:paymentFailure","flag":"paymentFailure","variant":"100%","before":"off"}}
+{"ts":"2026-12-22T06:44:20.644Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T06:46:20.653Z","agent":"watcher","incidentId":"inc-007","event":"incident.opened","data":{"message":"opened inc-007 on checkout, payment: checkout error_rate=1 (threshold 0.05); payment error_rate=1 (threshold 0.05)","services":["checkout","payment"],"symptoms":[{"service":"checkout","kind":"error_rate","value":1,"threshold":0.05,"observedAt":"2026-12-22T06:46:20.643Z"},{"service":"payment","kind":"error_rate","value":1,"threshold":0.05,"observedAt":"2026-12-22T06:46:20.643Z"}]}}
+{"ts":"2026-12-22T06:46:20.654Z","agent":"watcher","event":"tick","data":{"message":"15 services, 2 symptoms, 1 open incidents","services":15,"symptoms":2,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:46:20.663Z","agent":"shift","incidentId":"inc-007","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-22T06:46:20.663Z","agent":"shift","incidentId":"inc-007","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-22T06:46:20.665Z","agent":"shift","incidentId":"inc-007","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-22T06:46:20.940Z","agent":"investigator","incidentId":"inc-007","step":"investigate","event":"note","data":{"message":"graph refreshed from 7692 spans: 11 CALLS edges in falkordb"}}
+{"ts":"2026-12-22T06:46:26.094Z","agent":"investigator","incidentId":"inc-007","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-22T06:46:26.094Z","agent":"shift","incidentId":"inc-007","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-22T06:46:26.098Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-22T06:46:27.653Z","agent":"fixer","incidentId":"inc-007","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-007-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-007"}}
+{"ts":"2026-12-22T06:46:47.165Z","agent":"shift","event":"process.died","data":{"message":"the previous process stopped without a goodbye (last event \"note\" at 2026-12-22T06:46:27.653Z)","at":"2026-12-22T06:46:27.653Z","last":"note"}}
+{"ts":"2026-12-22T06:46:47.165Z","agent":"shift","event":"shift.start","data":{"message":"night shift started; ends 2026-12-22T07:42:20.450Z; watching every 120 s","endsAt":1797925340450,"pid":65624}}
+{"ts":"2026-12-22T06:46:47.291Z","agent":"shift","event":"resume.queue","data":{"message":"1 unfinished incident(s) from before: inc-007"}}
+{"ts":"2026-12-22T06:46:47.304Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#0","event":"RESUME","data":{"message":"RESUME inc-007 at step 3 of 12 (draft_fix#0); already done: detect, investigate","index":3,"total":12,"completed":["detect","investigate"]}}
+{"ts":"2026-12-22T06:46:47.305Z","agent":"shift","incidentId":"inc-007","step":"detect","event":"step.end","data":{"message":"step 1/12 detect replayed from the journal"}}
+{"ts":"2026-12-22T06:46:47.305Z","agent":"shift","incidentId":"inc-007","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate replayed from the journal"}}
+{"ts":"2026-12-22T06:46:47.307Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, payment"}}
+{"ts":"2026-12-22T06:46:47.307Z","agent":"watcher","event":"tick","data":{"message":"15 services, 3 symptoms, 1 open incidents","services":15,"symptoms":3,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:46:47.310Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-22T06:46:47.310Z","agent":"fixer","incidentId":"inc-007","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-007-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-007"}}
+{"ts":"2026-12-22T06:47:38.023Z","agent":"fixer","incidentId":"inc-007","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 51 s"}}
+{"ts":"2026-12-22T06:47:38.464Z","agent":"fixer","incidentId":"inc-007","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  9 passed (9)    Start at  12:17:38    Duration  83ms (transform 66%, import 20%, tests 8%, worker 6%)"}}
+{"ts":"2026-12-22T06:47:38.504Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-22T06:47:38.507Z","agent":"shift","incidentId":"inc-007","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-22T06:47:43.085Z","agent":"fixer","incidentId":"inc-007","step":"open_pr#0","event":"note","data":{"message":"PR #12 opened/updated: https://github.com/yash4428/nightcause/pull/12"}}
+{"ts":"2026-12-22T06:47:43.085Z","agent":"shift","incidentId":"inc-007","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-22T06:47:43.090Z","agent":"shift","incidentId":"inc-007","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-22T06:48:47.317Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:48:47.318Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:50:47.331Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:50:47.332Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:52:47.351Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:52:47.353Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:54:47.365Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:54:47.366Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:56:47.374Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:56:47.375Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-007"]}}
+{"ts":"2026-12-22T06:58:16.485Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED by hand paymentFailure=off (was 100%)","index":"manual:paymentFailure","flag":"paymentFailure","variant":"off","before":"100%"}}
+{"ts":"2026-12-22T06:58:47.387Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T06:58:47.388Z","agent":"watcher","event":"tick","data":{"message":"15 services, 2 symptoms, 1 open incidents","services":15,"symptoms":2,"open":["inc-007"]}}
+{"ts":"2026-12-22T07:00:47.398Z","agent":"watcher","incidentId":"inc-007","event":"incident.merged","data":{"message":"new symptoms merged into inc-007; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-22T07:00:47.399Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-007"]}}
+{"ts":"2026-12-22T07:02:47.416Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-007"]}}
+{"ts":"2026-12-22T07:04:47.429Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-007"]}}
+{"ts":"2026-12-22T07:06:47.443Z","agent":"watcher","incidentId":"inc-007","event":"incident.closed","data":{"message":"closed inc-007: signals normal for 3 intervals"}}
+{"ts":"2026-12-22T07:06:47.444Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:08:04.239Z","agent":"gatekeeper","incidentId":"inc-007","step":"gate_check#0","event":"note","data":{"message":"PR #12 attempt 1: gate TIMEOUT, 0 issue(s) → needs-human"}}
+{"ts":"2026-12-22T07:08:06.814Z","agent":"shift","incidentId":"inc-007","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-22T07:08:06.820Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-22T07:08:06.820Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-22T07:08:06.825Z","agent":"shift","incidentId":"inc-007","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-22T07:08:06.826Z","agent":"shift","incidentId":"inc-007","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-22T07:08:06.829Z","agent":"shift","incidentId":"inc-007","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-22T07:08:06.830Z","agent":"shift","incidentId":"inc-007","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-22T07:08:06.832Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-22T07:08:06.833Z","agent":"shift","incidentId":"inc-007","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-22T07:08:06.835Z","agent":"shift","incidentId":"inc-007","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-22T07:08:06.835Z","agent":"shift","incidentId":"inc-007","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-22T07:08:06.838Z","agent":"shift","incidentId":"inc-007","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-22T07:08:06.838Z","agent":"shift","incidentId":"inc-007","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-22T07:08:06.841Z","agent":"shift","incidentId":"inc-007","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-22T07:08:06.841Z","agent":"shift","incidentId":"inc-007","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-22T07:08:06.843Z","agent":"shift","incidentId":"inc-007","event":"outcome","data":{"message":"inc-007: needs-human (https://github.com/yash4428/nightcause/pull/12): SonarQube Cloud never reported a gate result for the latest commit","incidentId":"inc-007","rootService":"payment","confidence":"high","prNumber":12,"prUrl":"https://github.com/yash4428/nightcause/pull/12","outcome":"needs-human","attempts":1,"reason":"SonarQube Cloud never reported a gate result for the latest commit"}}
+{"ts":"2026-12-22T07:08:47.459Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:10:47.480Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:12:47.511Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:14:47.533Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:16:47.558Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:18:47.581Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:20:47.612Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:22:47.633Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:24:47.662Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:26:47.678Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:28:47.698Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:30:47.719Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:32:47.736Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:34:47.758Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:36:47.784Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:38:47.801Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:40:47.816Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-22T07:42:20.451Z","agent":"shift","event":"shift.wrapping-up","data":{"message":"shift time is over; finishing the incident in progress, then writing the morning report"}}
+{"ts":"2026-12-22T07:42:20.725Z","agent":"shift","event":"report.written","data":{"message":"morning report written: /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/reports/2026-12-22.md"}}
+{"ts":"2026-12-22T07:42:20.727Z","agent":"shift","event":"shift.end","data":{"message":"night shift ended after 0.93 h"}}
