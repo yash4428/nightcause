@@ -8,3 +8,6 @@ LICENSE
 state-rehearsal
 runs-rehearsal
 runs-smoke
+state-demo
+runs-demo
+reports-demo

@@ -10,3 +10,6 @@ dist/
 /runs-smoke/
 /state-rehearsal/
 /runs-rehearsal/
+/state-demo/
+/runs-demo/
+/reports-demo/
