@@ -4,9 +4,9 @@ dist/
 .env
 .env.*
 !.env.example
-state/
+/state/
 .DS_Store
 *.log.tmp
-runs-smoke/
-state-rehearsal/
-runs-rehearsal/
+/runs-smoke/
+/state-rehearsal/
+/runs-rehearsal/
