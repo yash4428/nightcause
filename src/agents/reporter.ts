@@ -32,6 +32,51 @@ export interface ReportInput {
 const hhmm = (ts: string, tz: string) => zonedParts(new Date(ts), tz).time.slice(0, 5);
 const msg = (e: ShiftEvent) => e.data.message;
 
+/** Median of the healthy intervals, so a few long outages do not poison the baseline. */
+const median = (xs: number[]): number => {
+  const s = [...xs].sort((a, b) => a - b);
+  const m = s[Math.floor((s.length - 1) / 2)]!;
+  const trimmed = s.filter((x) => x <= 2 * m);
+  return trimmed[Math.floor((trimmed.length - 1) / 2)]!;
+};
+
+interface TickGap {
+  from: ShiftEvent;
+  to: ShiftEvent;
+  minutes: number;
+  medianMs: number;
+}
+
+/** Watcher ticks come every WATCH interval; a hole far longer than that means the checks stopped for a while. */
+function watcherGaps(events: ShiftEvent[]): TickGap[] {
+  const ticks = events.filter((e) => e.agent === "watcher" && e.event === "tick");
+  const deltas = ticks.slice(1).map((e, i) => Date.parse(e.ts) - Date.parse(ticks[i]!.ts));
+  if (deltas.length === 0) return [];
+  const med = median(deltas);
+  const limit = Math.max(2.5 * med, 5 * 60_000);
+  return deltas.flatMap((d, i) =>
+    d > limit ? [{ from: ticks[i]!, to: ticks[i + 1]!, minutes: Math.round(d / 60_000), medianMs: med }] : [],
+  );
+}
+
+interface FaultWindow {
+  flag: string;
+  on: ShiftEvent;
+  end: string;
+}
+
+/** A fault's window runs from its fault.on to the fault.off with the same data.index, or to the night's end. */
+function faultWindows(chaos: ShiftEvent[], nightEnd?: string): FaultWindow[] {
+  const offs = chaos.filter((e) => e.event === "fault.off");
+  return chaos
+    .filter((e) => e.event === "fault.on")
+    .map((on) => ({
+      flag: String(on.data.flag),
+      on,
+      end: offs.find((e) => e.data.index === on.data.index && e.ts >= on.ts)?.ts ?? nightEnd ?? on.ts,
+    }));
+}
+
 export function buildReport(r: ReportInput): { markdown: string; short: string } {
   const t = (e: ShiftEvent) => hhmm(e.ts, r.timeZone);
   const starts = r.events.filter((e) => e.event === "shift.start");
@@ -66,6 +111,24 @@ export function buildReport(r: ReportInput): { markdown: string; short: string }
       `${hhmm(stoppedAt, r.timeZone)} the process stopped → ${t(s)} it started again${what ? ` and ${what}` : ", nothing was mid-flight"}.`,
     );
   }
+  // Gaps in the Watcher's checks: the machine slept or the process was paused, and faults inside went unseen.
+  const gapIncidents = new Set<string>();
+  for (const g of watcherGaps(r.events)) {
+    wrong.push(
+      `${t(g.from)}–${t(g.to)} the Watcher made no checks for ${g.minutes} min (the machine slept or the process was paused); faults in that window could be missed.`,
+    );
+    // The check after the gap logs its incident just before its own tick line, so count from the gap's start.
+    const inc = opened.find((e) => {
+      const ts = Date.parse(e.ts);
+      return ts > Date.parse(g.from.ts) && ts <= Date.parse(g.to.ts) + g.medianMs;
+    });
+    if (inc?.incidentId) {
+      gapIncidents.add(inc.incidentId);
+      wrong.push(
+        `${inc.incidentId} opened on the first check after that gap; it may be caused by the gap itself (for example a service looking silent). Check it before approving its PR.`,
+      );
+    }
+  }
   for (const o of outcomes.values()) {
     if (o.confidence === "low")
       wrong.push(
@@ -86,6 +149,19 @@ export function buildReport(r: ReportInput): { markdown: string; short: string }
   const outages = r.events.filter((e) => e.event === "telemetry.down");
   if (outages.length > 0)
     wrong.push(`Prometheus could not be read ${outages.length} time(s); those watch ticks were skipped.`);
+  // Injected faults nobody opened an incident for: the Watcher was watching and still did not see them.
+  const windows = faultWindows(r.chaos, last?.ts);
+  const inWindow = (w: FaultWindow) =>
+    opened.filter((e) => {
+      const ts = Date.parse(e.ts);
+      return ts >= Date.parse(w.on.ts) && ts <= Date.parse(w.end) + 10 * 60_000;
+    });
+  // An incident opened right after a gap in the checks is suspect, so it does not count as seeing the fault.
+  for (const w of windows) {
+    const seen = inWindow(w).filter((e) => !gapIncidents.has(e.incidentId!));
+    if (seen.length === 0)
+      wrong.push(`${w.flag} was injected at ${t(w.on)} and no incident opened; the Watcher did not see it.`);
+  }
   // Many incidents on one service in a night usually means a noisy rule, not that many outages.
   const byRoot = new Map<string, string[]>();
   for (const o of outcomes.values()) {
@@ -99,21 +175,26 @@ export function buildReport(r: ReportInput): { markdown: string; short: string }
     }
   }
 
+  const gapNote = (id: string) =>
+    gapIncidents.has(id) ? " (opened right after a gap in the checks; possibly a false alarm)" : "";
   const needs: string[] = [];
   for (const o of outcomes.values()) {
     if (o.outcome.startsWith("passed"))
       needs.push(
-        `Approve PR #${o.prNumber} for ${o.incidentId} (\`${o.rootService}\`): gate passed. ${o.prUrl ?? ""}`,
+        `Approve PR #${o.prNumber} for ${o.incidentId} (\`${o.rootService}\`): gate passed. ${o.prUrl ?? ""}${gapNote(o.incidentId)}`,
       );
     else if (o.prNumber)
       needs.push(
-        `PR #${o.prNumber} for ${o.incidentId} needs a human: ${o.reason ?? o.outcome}. ${o.prUrl ?? ""}`,
+        `PR #${o.prNumber} for ${o.incidentId} needs a human: ${o.reason ?? o.outcome}. ${o.prUrl ?? ""}${gapNote(o.incidentId)}`,
       );
-    else needs.push(`${o.incidentId} (\`${o.rootService}\`) has no PR: ${o.reason ?? o.outcome}.`);
+    else
+      needs.push(
+        `${o.incidentId} (\`${o.rootService}\`) has no PR: ${o.reason ?? o.outcome}.${gapNote(o.incidentId)}`,
+      );
   }
   for (const e of opened)
     if (!outcomes.has(e.incidentId!))
-      needs.push(`${e.incidentId} was still being worked on when the shift ended.`);
+      needs.push(`${e.incidentId} was still being worked on when the shift ended.${gapNote(e.incidentId!)}`);
 
   const rows = opened.map((e) => {
     const o = outcomes.get(e.incidentId!);
@@ -158,6 +239,21 @@ export function buildReport(r: ReportInput): { markdown: string; short: string }
     injected.length
       ? `Tonight's chaos log lists ${injected.length} injection(s): ${injected.map((e) => `${t(e)} ${String(e.data.flag)}`).join(", ")}.`
       : `No chaos log was found for this night.`,
+    ...(windows.length
+      ? [
+          ``,
+          `| Fault | Window | Incidents opened in the window (or within 10 min after) |`,
+          `| --- | --- | --- |`,
+          ...windows.map(
+            (w) =>
+              `| ${w.flag} | ${t(w.on)}–${hhmm(w.end, r.timeZone)} | ${
+                inWindow(w)
+                  .map((e) => `${e.incidentId}${gapIncidents.has(e.incidentId!) ? " (after a gap)" : ""}`)
+                  .join(", ") || "none"
+              } |`,
+          ),
+        ]
+      : []),
   ].join("\n");
 
   const short = [

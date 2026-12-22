@@ -1,0 +1,433 @@
+18:34:43 [shift] night shift started; ends 2026-12-21T19:34:43.035Z; watching every 120 s
+18:34:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:36:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:38:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:40:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:42:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:44:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:46:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:48:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:50:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:52:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:54:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:56:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+18:58:43 [watcher] inc-001: opened inc-001 on checkout, payment: checkout error_rate=1 (threshold 0.05); payment error_rate=1 (threshold 0.05)
+18:58:43 [watcher] 15 services, 2 symptoms, 1 open incidents
+18:58:43 [shift] inc-001 detect: step 1/12 detect started
+18:58:43 [shift] inc-001 detect: step 1/12 detect done
+18:58:43 [shift] inc-001 investigate: step 2/12 investigate started
+18:58:43 [investigator] inc-001 investigate: graph refreshed from 7967 spans: 12 CALLS edges in falkordb
+18:58:49 [investigator] inc-001: Investigator model call
+18:58:49 [shift] inc-001 investigate: step 2/12 investigate done
+18:58:49 [shift] inc-001 draft_fix#0: step 3/12 draft_fix#0 started
+18:58:51 [fixer] inc-001 draft_fix#0: asking Tirion (session rootcause-inc-001-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-001
+18:59:21 [fixer] inc-001 draft_fix#0: Tirion finished after 30 s
+18:59:21 [fixer] inc-001 draft_fix#0: guard tests pass:       Tests  9 passed (9)    Start at  18:59:21    Duration  79ms (transform 65%, import 20%, tests 8%, worker 6%)
+18:59:21 [shift] inc-001 draft_fix#0: step 3/12 draft_fix#0 done
+18:59:21 [shift] inc-001 open_pr#0: step 4/12 open_pr#0 started
+18:59:27 [fixer] inc-001 open_pr#0: PR #6 opened/updated: https://github.com/yash4428/nightcause/pull/6
+18:59:27 [shift] inc-001 open_pr#0: step 4/12 open_pr#0 done
+18:59:27 [shift] inc-001 gate_check#0: step 5/12 gate_check#0 started
+18:59:59 [gatekeeper] inc-001 gate_check#0: PR #6 attempt 1: gate OK, 0 issue(s) → ready
+19:00:02 [shift] inc-001 gate_check#0: step 5/12 gate_check#0 done
+19:00:02 [shift] inc-001 draft_fix#1: step 6/12 draft_fix#1 started
+19:00:02 [shift] inc-001 draft_fix#1: step 6/12 draft_fix#1 done
+19:00:02 [shift] inc-001 open_pr#1: step 7/12 open_pr#1 started
+19:00:02 [shift] inc-001 open_pr#1: step 7/12 open_pr#1 done
+19:00:02 [shift] inc-001 gate_check#1: step 8/12 gate_check#1 started
+19:00:02 [shift] inc-001 gate_check#1: step 8/12 gate_check#1 done
+19:00:02 [shift] inc-001 draft_fix#2: step 9/12 draft_fix#2 started
+19:00:02 [shift] inc-001 draft_fix#2: step 9/12 draft_fix#2 done
+19:00:02 [shift] inc-001 open_pr#2: step 10/12 open_pr#2 started
+19:00:02 [shift] inc-001 open_pr#2: step 10/12 open_pr#2 done
+19:00:02 [shift] inc-001 gate_check#2: step 11/12 gate_check#2 started
+19:00:02 [shift] inc-001 gate_check#2: step 11/12 gate_check#2 done
+19:00:02 [shift] inc-001 record_outcome: step 12/12 record_outcome started
+19:00:02 [shift] inc-001 record_outcome: step 12/12 record_outcome done
+19:00:02 [shift] inc-001: inc-001: passed-first-try (https://github.com/yash4428/nightcause/pull/6)
+19:00:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:00:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:02:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:02:43 [watcher] 15 services, 4 symptoms, 1 open incidents
+19:04:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:04:43 [watcher] 15 services, 4 symptoms, 1 open incidents
+19:06:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:06:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:08:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:08:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:10:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:10:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:12:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:12:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:14:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:14:43 [watcher] 15 services, 5 symptoms, 1 open incidents
+19:16:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:16:43 [watcher] 15 services, 4 symptoms, 1 open incidents
+19:18:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:18:43 [watcher] 15 services, 4 symptoms, 1 open incidents
+19:20:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:20:43 [watcher] 15 services, 2 symptoms, 1 open incidents
+19:22:43 [watcher] inc-001: new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment
+19:22:43 [watcher] 15 services, 1 symptoms, 1 open incidents
+19:24:43 [watcher] 15 services, 0 symptoms, 1 open incidents
+19:26:43 [watcher] 15 services, 0 symptoms, 1 open incidents
+19:28:43 [watcher] inc-001: closed inc-001: signals normal for 3 intervals
+19:28:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:30:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:32:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:34:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:36:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:38:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:40:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:42:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:44:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:46:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:48:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:50:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:52:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:54:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:56:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+19:58:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:00:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:02:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:04:43 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:13:09 [watcher] inc-002: opened inc-002 on checkout: checkout silent=3 (threshold 3)
+20:13:09 [watcher] 15 services, 1 symptoms, 1 open incidents
+20:13:09 [shift] inc-002 detect: step 1/12 detect started
+20:13:09 [shift] inc-002 detect: step 1/12 detect done
+20:13:09 [shift] inc-002 investigate: step 2/12 investigate started
+20:13:09 [investigator] inc-002 investigate: graph refreshed from 312 spans: 11 CALLS edges in falkordb
+20:13:15 [investigator] inc-002: Investigator model call
+20:13:15 [shift] inc-002 investigate: step 2/12 investigate done
+20:13:15 [shift] inc-002 draft_fix#0: step 3/12 draft_fix#0 started
+20:13:17 [fixer] inc-002 draft_fix#0: asking Tirion (session rootcause-inc-002-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-002
+20:14:04 [fixer] inc-002 draft_fix#0: Tirion finished after 48 s
+20:14:05 [fixer] inc-002 draft_fix#0: guard tests pass:       Tests  10 passed (10)    Start at  20:14:05    Duration  90ms (transform 66%, import 20%, tests 8%, worker 6%)
+20:14:05 [shift] inc-002 draft_fix#0: step 3/12 draft_fix#0 done
+20:14:05 [shift] inc-002 open_pr#0: step 4/12 open_pr#0 started
+20:14:10 [fixer] inc-002 open_pr#0: PR #7 opened/updated: https://github.com/yash4428/nightcause/pull/7
+20:14:10 [shift] inc-002 open_pr#0: step 4/12 open_pr#0 done
+20:14:10 [shift] inc-002 gate_check#0: step 5/12 gate_check#0 started
+20:15:09 [watcher] 15 services, 0 symptoms, 1 open incidents
+20:15:12 [gatekeeper] inc-002 gate_check#0: PR #7 attempt 1: gate OK, 0 issue(s) → ready
+20:15:16 [shift] inc-002 gate_check#0: step 5/12 gate_check#0 done
+20:15:16 [shift] inc-002 draft_fix#1: step 6/12 draft_fix#1 started
+20:15:16 [shift] inc-002 draft_fix#1: step 6/12 draft_fix#1 done
+20:15:16 [shift] inc-002 open_pr#1: step 7/12 open_pr#1 started
+20:15:16 [shift] inc-002 open_pr#1: step 7/12 open_pr#1 done
+20:15:16 [shift] inc-002 gate_check#1: step 8/12 gate_check#1 started
+20:15:16 [shift] inc-002 gate_check#1: step 8/12 gate_check#1 done
+20:15:16 [shift] inc-002 draft_fix#2: step 9/12 draft_fix#2 started
+20:15:16 [shift] inc-002 draft_fix#2: step 9/12 draft_fix#2 done
+20:15:16 [shift] inc-002 open_pr#2: step 10/12 open_pr#2 started
+20:15:16 [shift] inc-002 open_pr#2: step 10/12 open_pr#2 done
+20:15:16 [shift] inc-002 gate_check#2: step 11/12 gate_check#2 started
+20:15:16 [shift] inc-002 gate_check#2: step 11/12 gate_check#2 done
+20:15:16 [shift] inc-002 record_outcome: step 12/12 record_outcome started
+20:15:16 [shift] inc-002 record_outcome: step 12/12 record_outcome done
+20:15:16 [shift] inc-002: inc-002: passed-first-try (https://github.com/yash4428/nightcause/pull/7)
+20:17:09 [watcher] 15 services, 0 symptoms, 1 open incidents
+20:19:09 [watcher] inc-002: closed inc-002: signals normal for 3 intervals
+20:19:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:21:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:23:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:25:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:27:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:29:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:31:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:33:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:35:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:37:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:39:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:41:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:43:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:45:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:47:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+20:49:09 [watcher] inc-003: opened inc-003 on frontend-proxy: frontend-proxy latency=7020 (threshold 2703)
+20:49:09 [watcher] 15 services, 1 symptoms, 1 open incidents
+20:49:09 [shift] inc-003 detect: step 1/12 detect started
+20:49:09 [shift] inc-003 detect: step 1/12 detect done
+20:49:09 [shift] inc-003 investigate: step 2/12 investigate started
+20:49:09 [investigator] inc-003 investigate: graph refreshed from 88 spans: 1 CALLS edges in falkordb
+20:49:14 [investigator] inc-003: Investigator model call
+20:49:14 [shift] inc-003 investigate: step 2/12 investigate done
+20:49:14 [shift] inc-003 draft_fix#0: step 3/12 draft_fix#0 started
+20:49:16 [fixer] inc-003 draft_fix#0: asking Tirion (session rootcause-inc-003-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-003
+20:49:42 [fixer] inc-003 draft_fix#0: Tirion finished after 26 s
+20:49:42 [fixer] inc-003 draft_fix#0: guard tests pass:       Tests  9 passed (9)    Start at  20:49:42    Duration  79ms (transform 64%, import 21%, tests 8%, worker 6%)
+20:49:42 [shift] inc-003 draft_fix#0: step 3/12 draft_fix#0 done
+20:49:42 [shift] inc-003 open_pr#0: step 4/12 open_pr#0 started
+20:49:46 [fixer] inc-003 open_pr#0: PR #8 opened/updated: https://github.com/yash4428/nightcause/pull/8
+20:49:46 [shift] inc-003 open_pr#0: step 4/12 open_pr#0 done
+20:49:47 [shift] inc-003 gate_check#0: step 5/12 gate_check#0 started
+20:50:19 [gatekeeper] inc-003 gate_check#0: PR #8 attempt 1: gate OK, 0 issue(s) → ready
+20:50:22 [shift] inc-003 gate_check#0: step 5/12 gate_check#0 done
+20:50:22 [shift] inc-003 draft_fix#1: step 6/12 draft_fix#1 started
+20:50:22 [shift] inc-003 draft_fix#1: step 6/12 draft_fix#1 done
+20:50:22 [shift] inc-003 open_pr#1: step 7/12 open_pr#1 started
+20:50:22 [shift] inc-003 open_pr#1: step 7/12 open_pr#1 done
+20:50:22 [shift] inc-003 gate_check#1: step 8/12 gate_check#1 started
+20:50:22 [shift] inc-003 gate_check#1: step 8/12 gate_check#1 done
+20:50:22 [shift] inc-003 draft_fix#2: step 9/12 draft_fix#2 started
+20:50:22 [shift] inc-003 draft_fix#2: step 9/12 draft_fix#2 done
+20:50:22 [shift] inc-003 open_pr#2: step 10/12 open_pr#2 started
+20:50:22 [shift] inc-003 open_pr#2: step 10/12 open_pr#2 done
+20:50:22 [shift] inc-003 gate_check#2: step 11/12 gate_check#2 started
+20:50:22 [shift] inc-003 gate_check#2: step 11/12 gate_check#2 done
+20:50:22 [shift] inc-003 record_outcome: step 12/12 record_outcome started
+20:50:22 [shift] inc-003 record_outcome: step 12/12 record_outcome done
+20:50:22 [shift] inc-003: inc-003: passed-first-try (https://github.com/yash4428/nightcause/pull/8)
+20:51:09 [watcher] inc-003: new symptoms merged into inc-003; services now frontend-proxy
+20:51:09 [watcher] 15 services, 1 symptoms, 1 open incidents
+20:53:09 [watcher] inc-003: new symptoms merged into inc-003; services now frontend-proxy
+20:53:09 [watcher] 15 services, 1 symptoms, 1 open incidents
+20:55:09 [watcher] inc-003: new symptoms merged into inc-003; services now frontend-proxy
+20:55:09 [watcher] 15 services, 1 symptoms, 1 open incidents
+20:57:09 [watcher] 15 services, 0 symptoms, 1 open incidents
+20:59:09 [watcher] 15 services, 0 symptoms, 1 open incidents
+21:01:09 [watcher] inc-003: closed inc-003: signals normal for 3 intervals
+21:01:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:03:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:05:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:07:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:09:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:11:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:13:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:15:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:17:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:19:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:21:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:23:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:25:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:27:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:29:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:31:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:33:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:35:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:37:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:39:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:41:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:43:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:45:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:47:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:49:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:51:09 [watcher] 15 services, 0 symptoms, 0 open incidents
+21:53:10 [watcher] inc-004: opened inc-004 on ad: ad error_rate=0.122 (threshold 0.05)
+21:53:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+21:53:10 [shift] inc-004 detect: step 1/12 detect started
+21:53:10 [shift] inc-004 detect: step 1/12 detect done
+21:53:10 [shift] inc-004 investigate: step 2/12 investigate started
+21:53:10 [investigator] inc-004 investigate: graph refreshed from 644 spans: 4 CALLS edges in falkordb
+21:53:14 [investigator] inc-004: Investigator model call
+21:53:14 [shift] inc-004 investigate: step 2/12 investigate done
+21:53:14 [shift] inc-004 draft_fix#0: step 3/12 draft_fix#0 started
+21:53:16 [fixer] inc-004 draft_fix#0: asking Tirion (session rootcause-inc-004-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-004
+21:53:55 [fixer] inc-004 draft_fix#0: Tirion finished after 39 s
+21:53:55 [fixer] inc-004 draft_fix#0: guard tests pass:       Tests  9 passed (9)    Start at  21:53:55    Duration  86ms (transform 66%, import 20%, tests 7%, worker 7%)
+21:53:55 [shift] inc-004 draft_fix#0: step 3/12 draft_fix#0 done
+21:53:55 [shift] inc-004 open_pr#0: step 4/12 open_pr#0 started
+21:54:00 [fixer] inc-004 open_pr#0: PR #9 opened/updated: https://github.com/yash4428/nightcause/pull/9
+21:54:00 [shift] inc-004 open_pr#0: step 4/12 open_pr#0 done
+21:54:00 [shift] inc-004 gate_check#0: step 5/12 gate_check#0 started
+21:54:32 [gatekeeper] inc-004 gate_check#0: PR #9 attempt 1: gate OK, 0 issue(s) → ready
+21:54:35 [shift] inc-004 gate_check#0: step 5/12 gate_check#0 done
+21:54:35 [shift] inc-004 draft_fix#1: step 6/12 draft_fix#1 started
+21:54:35 [shift] inc-004 draft_fix#1: step 6/12 draft_fix#1 done
+21:54:35 [shift] inc-004 open_pr#1: step 7/12 open_pr#1 started
+21:54:35 [shift] inc-004 open_pr#1: step 7/12 open_pr#1 done
+21:54:35 [shift] inc-004 gate_check#1: step 8/12 gate_check#1 started
+21:54:35 [shift] inc-004 gate_check#1: step 8/12 gate_check#1 done
+21:54:35 [shift] inc-004 draft_fix#2: step 9/12 draft_fix#2 started
+21:54:35 [shift] inc-004 draft_fix#2: step 9/12 draft_fix#2 done
+21:54:35 [shift] inc-004 open_pr#2: step 10/12 open_pr#2 started
+21:54:35 [shift] inc-004 open_pr#2: step 10/12 open_pr#2 done
+21:54:35 [shift] inc-004 gate_check#2: step 11/12 gate_check#2 started
+21:54:35 [shift] inc-004 gate_check#2: step 11/12 gate_check#2 done
+21:54:35 [shift] inc-004 record_outcome: step 12/12 record_outcome started
+21:54:35 [shift] inc-004 record_outcome: step 12/12 record_outcome done
+21:54:35 [shift] inc-004: inc-004: passed-first-try (https://github.com/yash4428/nightcause/pull/9)
+21:55:10 [watcher] inc-004: new symptoms merged into inc-004; services now ad
+21:55:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+21:57:10 [watcher] inc-004: new symptoms merged into inc-004; services now ad
+21:57:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+21:59:10 [watcher] inc-004: new symptoms merged into inc-004; services now ad
+21:59:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+22:01:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+22:03:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+22:05:10 [watcher] inc-004: new symptoms merged into inc-004; services now ad
+22:05:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+22:07:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+22:09:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+22:11:10 [watcher] inc-004: closed inc-004: signals normal for 3 intervals
+22:11:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:13:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:15:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:17:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:19:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:21:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:23:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:25:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:27:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:29:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:31:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:33:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:35:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:37:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:39:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:41:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:43:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:45:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:47:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:49:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:51:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:53:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:55:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:57:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+22:59:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:01:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:03:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:05:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:07:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:09:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:11:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:13:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:15:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:17:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:19:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:21:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:23:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:25:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:27:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:29:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:31:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+23:33:10 [watcher] inc-005: opened inc-005 on checkout: checkout error_rate=1 (threshold 0.05)
+23:33:10 [watcher] 15 services, 1 symptoms, 1 open incidents
+23:33:10 [shift] inc-005 detect: step 1/12 detect started
+23:33:10 [shift] inc-005 detect: step 1/12 detect done
+23:33:10 [shift] inc-005 investigate: step 2/12 investigate started
+23:33:10 [investigator] inc-005 investigate: graph refreshed from 4514 spans: 11 CALLS edges in falkordb
+23:33:15 [investigator] inc-005: Investigator model call
+23:33:15 [shift] inc-005 investigate: step 2/12 investigate done
+23:33:15 [shift] inc-005 draft_fix#0: step 3/12 draft_fix#0 started
+23:33:17 [fixer] inc-005 draft_fix#0: asking Tirion (session rootcause-inc-005-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-005
+23:33:47 [fixer] inc-005 draft_fix#0: Tirion finished after 31 s
+23:33:48 [fixer] inc-005 draft_fix#0: guard tests pass:       Tests  10 passed (10)    Start at  23:33:48    Duration  78ms (transform 65%, import 20%, tests 9%, worker 6%)
+23:33:48 [shift] inc-005 draft_fix#0: step 3/12 draft_fix#0 done
+23:33:48 [shift] inc-005 open_pr#0: step 4/12 open_pr#0 started
+23:33:52 [fixer] inc-005 open_pr#0: PR #10 opened/updated: https://github.com/yash4428/nightcause/pull/10
+23:33:52 [shift] inc-005 open_pr#0: step 4/12 open_pr#0 done
+23:33:52 [shift] inc-005 gate_check#0: step 5/12 gate_check#0 started
+23:34:24 [gatekeeper] inc-005 gate_check#0: PR #10 attempt 1: gate OK, 0 issue(s) → ready
+23:34:27 [shift] inc-005 gate_check#0: step 5/12 gate_check#0 done
+23:34:27 [shift] inc-005 draft_fix#1: step 6/12 draft_fix#1 started
+23:34:27 [shift] inc-005 draft_fix#1: step 6/12 draft_fix#1 done
+23:34:27 [shift] inc-005 open_pr#1: step 7/12 open_pr#1 started
+23:34:27 [shift] inc-005 open_pr#1: step 7/12 open_pr#1 done
+23:34:27 [shift] inc-005 gate_check#1: step 8/12 gate_check#1 started
+23:34:27 [shift] inc-005 gate_check#1: step 8/12 gate_check#1 done
+23:34:27 [shift] inc-005 draft_fix#2: step 9/12 draft_fix#2 started
+23:34:27 [shift] inc-005 draft_fix#2: step 9/12 draft_fix#2 done
+23:34:27 [shift] inc-005 open_pr#2: step 10/12 open_pr#2 started
+23:34:27 [shift] inc-005 open_pr#2: step 10/12 open_pr#2 done
+23:34:27 [shift] inc-005 gate_check#2: step 11/12 gate_check#2 started
+23:34:27 [shift] inc-005 gate_check#2: step 11/12 gate_check#2 done
+23:34:27 [shift] inc-005 record_outcome: step 12/12 record_outcome started
+23:34:27 [shift] inc-005 record_outcome: step 12/12 record_outcome done
+23:34:27 [shift] inc-005: inc-005: passed-first-try (https://github.com/yash4428/nightcause/pull/10)
+23:35:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, payment
+23:35:10 [watcher] 15 services, 3 symptoms, 1 open incidents
+23:37:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:37:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:39:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:39:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:41:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:41:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:43:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:43:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:45:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:45:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:47:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:47:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:49:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:49:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:51:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:51:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:53:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:53:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:55:10 [watcher] inc-005: new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment
+23:55:10 [watcher] 15 services, 5 symptoms, 1 open incidents
+23:57:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+23:59:10 [watcher] 15 services, 0 symptoms, 1 open incidents
+00:01:10 [watcher] inc-005: closed inc-005: signals normal for 3 intervals
+00:01:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:03:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:05:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:07:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:09:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:11:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:13:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:15:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:17:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:19:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:21:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:23:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:25:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:27:10 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:29:10 [watcher] inc-006: opened inc-006 on frontend, frontend-proxy, product-catalog, recommendation: frontend latency=15000 (threshold 1569); frontend-proxy latency=9643 (threshold 1368); product-catalog latency=15000 (threshold 1881); recommendation latency=15000 (threshold 950)
+00:29:10 [watcher] 15 services, 4 symptoms, 1 open incidents
+00:29:10 [shift] inc-006 detect: step 1/12 detect started
+00:29:10 [shift] inc-006 detect: step 1/12 detect done
+00:29:10 [shift] inc-006 investigate: step 2/12 investigate started
+00:29:11 [investigator] inc-006 investigate: graph refreshed from 2097 spans: 16 CALLS edges in falkordb
+00:29:16 [investigator] inc-006: Investigator model call
+00:29:16 [shift] inc-006 investigate: step 2/12 investigate done
+00:29:16 [shift] inc-006 draft_fix#0: step 3/12 draft_fix#0 started
+00:29:17 [fixer] inc-006 draft_fix#0: asking Tirion (session rootcause-inc-006-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-006
+00:30:39 [fixer] inc-006 draft_fix#0: Tirion finished after 82 s
+00:30:40 [fixer] inc-006 draft_fix#0: guard tests pass:       Tests  10 passed (10)    Start at  00:30:40    Duration  77ms (transform 66%, import 20%, tests 8%, worker 6%)
+00:30:40 [shift] inc-006 draft_fix#0: step 3/12 draft_fix#0 done
+00:30:40 [shift] inc-006 open_pr#0: step 4/12 open_pr#0 started
+00:30:44 [fixer] inc-006 open_pr#0: PR #11 opened/updated: https://github.com/yash4428/nightcause/pull/11
+00:30:44 [shift] inc-006 open_pr#0: step 4/12 open_pr#0 done
+00:30:44 [shift] inc-006 gate_check#0: step 5/12 gate_check#0 started
+00:31:10 [watcher] inc-006: new symptoms merged into inc-006; services now frontend, frontend-proxy, product-catalog, recommendation
+00:31:10 [watcher] 15 services, 4 symptoms, 1 open incidents
+00:31:16 [gatekeeper] inc-006 gate_check#0: PR #11 attempt 1: gate OK, 0 issue(s) → ready
+00:31:19 [shift] inc-006 gate_check#0: step 5/12 gate_check#0 done
+00:31:19 [shift] inc-006 draft_fix#1: step 6/12 draft_fix#1 started
+00:31:19 [shift] inc-006 draft_fix#1: step 6/12 draft_fix#1 done
+00:31:19 [shift] inc-006 open_pr#1: step 7/12 open_pr#1 started
+00:31:19 [shift] inc-006 open_pr#1: step 7/12 open_pr#1 done
+00:31:19 [shift] inc-006 gate_check#1: step 8/12 gate_check#1 started
+00:31:19 [shift] inc-006 gate_check#1: step 8/12 gate_check#1 done
+00:31:19 [shift] inc-006 draft_fix#2: step 9/12 draft_fix#2 started
+00:31:19 [shift] inc-006 draft_fix#2: step 9/12 draft_fix#2 done
+00:31:19 [shift] inc-006 open_pr#2: step 10/12 open_pr#2 started
+00:31:19 [shift] inc-006 open_pr#2: step 10/12 open_pr#2 done
+00:31:19 [shift] inc-006 gate_check#2: step 11/12 gate_check#2 started
+00:31:19 [shift] inc-006 gate_check#2: step 11/12 gate_check#2 done
+00:31:19 [shift] inc-006 record_outcome: step 12/12 record_outcome started
+00:31:19 [shift] inc-006 record_outcome: step 12/12 record_outcome done
+00:31:19 [shift] inc-006: inc-006: passed-first-try (https://github.com/yash4428/nightcause/pull/11)
+00:33:11 [watcher] inc-006: new symptoms merged into inc-006; services now checkout, frontend, frontend-proxy, product-catalog, recommendation
+00:33:11 [watcher] 15 services, 5 symptoms, 1 open incidents
+00:35:11 [watcher] inc-006: new symptoms merged into inc-006; services now checkout, frontend, frontend-proxy, product-catalog, recommendation
+00:35:11 [watcher] 15 services, 5 symptoms, 1 open incidents
+00:37:11 [watcher] 15 services, 0 symptoms, 1 open incidents
+00:39:11 [watcher] 15 services, 0 symptoms, 1 open incidents
+00:41:11 [watcher] inc-006: closed inc-006: signals normal for 3 intervals
+00:41:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:43:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:45:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:47:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:49:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:51:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:53:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:55:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:57:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+00:59:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+01:01:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+01:03:11 [watcher] 15 services, 0 symptoms, 0 open incidents
+01:04:43 [shift] shift time is over; finishing the incident in progress, then writing the morning report
+01:04:43 [shift] morning report written: /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/reports/2026-12-21.md
+01:04:43 [shift] night shift ended after 6.50 h

@@ -1,0 +1,16 @@
+18:34:49 [chaos] schedule started: 7 faults, all flags reset to off
+18:54:49 [chaos] INJECTED #1 paymentFailure=100% (was off) for 25m; expect: errors in payment, cascading to checkout and frontend
+19:19:49 [chaos] REVERTED #1 paymentFailure=off
+19:49:50 [chaos] INJECTED #2 cartFailure=100% (was off) for 25m; expect: errors in cart
+20:14:50 [chaos] REVERTED #2 cartFailure=off
+20:44:50 [chaos] INJECTED #3 imageSlowLoad=5sec (was off) for 25m; expect: latency only, image-provider behind the proxy
+21:09:51 [chaos] REVERTED #3 imageSlowLoad=off
+21:39:51 [chaos] INJECTED #4 adFailure=on (was off) for 25m; expect: errors in ad (partial)
+22:04:51 [chaos] REVERTED #4 adFailure=off
+22:34:51 [chaos] INJECTED #5 recommendationCacheFailure=on (was off) for 25m; expect: recommendation slows and fails as its cache leaks
+22:59:52 [chaos] REVERTED #5 recommendationCacheFailure=off
+23:29:52 [chaos] INJECTED #6 paymentUnreachable=on (was off) for 25m; expect: checkout cannot reach payment; payment goes quiet
+23:54:52 [chaos] REVERTED #6 paymentUnreachable=off
+00:24:53 [chaos] INJECTED #7 productCatalogLockContention=on (was off) for 25m; expect: latency only, product-catalog database lock contention
+00:49:53 [chaos] REVERTED #7 productCatalogLockContention=off
+00:50:03 [chaos] schedule finished; every flag is off

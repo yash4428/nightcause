@@ -1,0 +1,449 @@
+{"ts":"2026-12-21T13:04:43.036Z","agent":"shift","event":"shift.start","data":{"message":"night shift started; ends 2026-12-21T19:34:43.035Z; watching every 120 s","endsAt":1797881683035,"pid":92171}}
+{"ts":"2026-12-21T13:04:43.242Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:04:49.514Z","agent":"chaos","event":"chaos.start","data":{"message":"schedule started: 7 faults, all flags reset to off","faults":[{"at":"20m","flag":"paymentFailure","variant":"100%","for":"25m","expect":"errors in payment, cascading to checkout and frontend"},{"at":"75m","flag":"cartFailure","variant":"100%","for":"25m","expect":"errors in cart"},{"at":"130m","flag":"imageSlowLoad","variant":"5sec","for":"25m","expect":"latency only, image-provider behind the proxy"},{"at":"185m","flag":"adFailure","variant":"on","for":"25m","expect":"errors in ad (partial)"},{"at":"240m","flag":"recommendationCacheFailure","variant":"on","for":"25m","expect":"recommendation slows and fails as its cache leaks"},{"at":"295m","flag":"paymentUnreachable","variant":"on","for":"25m","expect":"checkout cannot reach payment; payment goes quiet"},{"at":"350m","flag":"productCatalogLockContention","variant":"on","for":"25m","expect":"latency only, product-catalog database lock contention"}]}}
+{"ts":"2026-12-21T13:06:43.253Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:08:43.272Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:10:43.293Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:12:43.302Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:14:43.309Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:16:43.325Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:18:43.340Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:20:43.350Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:22:43.360Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:24:43.368Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:24:49.684Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #1 paymentFailure=100% (was off) for 25m; expect: errors in payment, cascading to checkout and frontend","index":0,"flag":"paymentFailure","variant":"100%","before":"off"}}
+{"ts":"2026-12-21T13:26:43.386Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T13:28:43.400Z","agent":"watcher","incidentId":"inc-001","event":"incident.opened","data":{"message":"opened inc-001 on checkout, payment: checkout error_rate=1 (threshold 0.05); payment error_rate=1 (threshold 0.05)","services":["checkout","payment"],"symptoms":[{"service":"checkout","kind":"error_rate","value":1,"threshold":0.05,"observedAt":"2026-12-21T13:28:43.388Z"},{"service":"payment","kind":"error_rate","value":1,"threshold":0.05,"observedAt":"2026-12-21T13:28:43.388Z"}]}}
+{"ts":"2026-12-21T13:28:43.401Z","agent":"watcher","event":"tick","data":{"message":"15 services, 2 symptoms, 1 open incidents","services":15,"symptoms":2,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:28:43.411Z","agent":"shift","incidentId":"inc-001","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T13:28:43.412Z","agent":"shift","incidentId":"inc-001","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T13:28:43.415Z","agent":"shift","incidentId":"inc-001","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T13:28:43.703Z","agent":"investigator","incidentId":"inc-001","step":"investigate","event":"note","data":{"message":"graph refreshed from 7967 spans: 12 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T13:28:49.530Z","agent":"investigator","incidentId":"inc-001","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T13:28:49.530Z","agent":"shift","incidentId":"inc-001","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T13:28:49.534Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T13:28:51.011Z","agent":"fixer","incidentId":"inc-001","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-001-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-001"}}
+{"ts":"2026-12-21T13:29:21.145Z","agent":"fixer","incidentId":"inc-001","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 30 s"}}
+{"ts":"2026-12-21T13:29:21.625Z","agent":"fixer","incidentId":"inc-001","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  9 passed (9)    Start at  18:59:21    Duration  79ms (transform 65%, import 20%, tests 8%, worker 6%)"}}
+{"ts":"2026-12-21T13:29:21.661Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T13:29:21.664Z","agent":"shift","incidentId":"inc-001","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T13:29:27.060Z","agent":"fixer","incidentId":"inc-001","step":"open_pr#0","event":"note","data":{"message":"PR #6 opened/updated: https://github.com/yash4428/nightcause/pull/6"}}
+{"ts":"2026-12-21T13:29:27.061Z","agent":"shift","incidentId":"inc-001","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T13:29:27.067Z","agent":"shift","incidentId":"inc-001","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T13:29:59.033Z","agent":"gatekeeper","incidentId":"inc-001","step":"gate_check#0","event":"note","data":{"message":"PR #6 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T13:30:02.185Z","agent":"shift","incidentId":"inc-001","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T13:30:02.189Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T13:30:02.189Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T13:30:02.192Z","agent":"shift","incidentId":"inc-001","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T13:30:02.192Z","agent":"shift","incidentId":"inc-001","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T13:30:02.194Z","agent":"shift","incidentId":"inc-001","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T13:30:02.194Z","agent":"shift","incidentId":"inc-001","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T13:30:02.197Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T13:30:02.197Z","agent":"shift","incidentId":"inc-001","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T13:30:02.199Z","agent":"shift","incidentId":"inc-001","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T13:30:02.199Z","agent":"shift","incidentId":"inc-001","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T13:30:02.202Z","agent":"shift","incidentId":"inc-001","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T13:30:02.202Z","agent":"shift","incidentId":"inc-001","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T13:30:02.204Z","agent":"shift","incidentId":"inc-001","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T13:30:02.205Z","agent":"shift","incidentId":"inc-001","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T13:30:02.206Z","agent":"shift","incidentId":"inc-001","event":"outcome","data":{"message":"inc-001: passed-first-try (https://github.com/yash4428/nightcause/pull/6)","incidentId":"inc-001","rootService":"payment","confidence":"high","prNumber":6,"prUrl":"https://github.com/yash4428/nightcause/pull/6","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T13:30:43.411Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:30:43.411Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:32:43.424Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:32:43.424Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:34:43.433Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:34:43.434Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:36:43.446Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:36:43.447Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:38:43.456Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:38:43.457Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:40:43.465Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:40:43.465Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:42:43.475Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:42:43.475Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:44:43.484Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:44:43.485Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:46:43.495Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:46:43.495Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:48:43.505Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:48:43.506Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:49:49.927Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #1 paymentFailure=off","index":0,"flag":"paymentFailure","variant":"off","before":"100%"}}
+{"ts":"2026-12-21T13:50:43.519Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:50:43.520Z","agent":"watcher","event":"tick","data":{"message":"15 services, 2 symptoms, 1 open incidents","services":15,"symptoms":2,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:52:43.533Z","agent":"watcher","incidentId":"inc-001","event":"incident.merged","data":{"message":"new symptoms merged into inc-001; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T13:52:43.534Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:54:43.544Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:56:43.556Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-001"]}}
+{"ts":"2026-12-21T13:58:43.565Z","agent":"watcher","incidentId":"inc-001","event":"incident.closed","data":{"message":"closed inc-001: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T13:58:43.566Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:00:43.580Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:02:43.589Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:04:43.596Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:06:43.604Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:08:43.612Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:10:43.623Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:12:43.633Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:14:43.642Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:16:43.652Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:18:43.660Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:19:50.185Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #2 cartFailure=100% (was off) for 25m; expect: errors in cart","index":1,"flag":"cartFailure","variant":"100%","before":"off"}}
+{"ts":"2026-12-21T14:20:43.670Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:22:43.678Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:24:43.688Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:26:43.695Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:28:43.703Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:30:43.715Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:32:43.724Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:34:43.732Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:43:09.460Z","agent":"watcher","incidentId":"inc-002","event":"incident.opened","data":{"message":"opened inc-002 on checkout: checkout silent=3 (threshold 3)","services":["checkout"],"symptoms":[{"service":"checkout","kind":"silent","value":3,"threshold":3,"observedAt":"2026-12-21T14:43:09.404Z"}]}}
+{"ts":"2026-12-21T14:43:09.467Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-002"]}}
+{"ts":"2026-12-21T14:43:09.498Z","agent":"shift","incidentId":"inc-002","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T14:43:09.498Z","agent":"shift","incidentId":"inc-002","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T14:43:09.502Z","agent":"shift","incidentId":"inc-002","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T14:43:09.665Z","agent":"investigator","incidentId":"inc-002","step":"investigate","event":"note","data":{"message":"graph refreshed from 312 spans: 11 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T14:43:15.711Z","agent":"investigator","incidentId":"inc-002","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T14:43:15.712Z","agent":"shift","incidentId":"inc-002","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T14:43:15.716Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T14:43:17.233Z","agent":"fixer","incidentId":"inc-002","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-002-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-002"}}
+{"ts":"2026-12-21T14:44:04.803Z","agent":"fixer","incidentId":"inc-002","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 48 s"}}
+{"ts":"2026-12-21T14:44:05.284Z","agent":"fixer","incidentId":"inc-002","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  10 passed (10)    Start at  20:14:05    Duration  90ms (transform 66%, import 20%, tests 8%, worker 6%)"}}
+{"ts":"2026-12-21T14:44:05.330Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T14:44:05.333Z","agent":"shift","incidentId":"inc-002","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T14:44:10.410Z","agent":"fixer","incidentId":"inc-002","step":"open_pr#0","event":"note","data":{"message":"PR #7 opened/updated: https://github.com/yash4428/nightcause/pull/7"}}
+{"ts":"2026-12-21T14:44:10.410Z","agent":"shift","incidentId":"inc-002","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T14:44:10.415Z","agent":"shift","incidentId":"inc-002","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T14:44:50.691Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #2 cartFailure=off","index":1,"flag":"cartFailure","variant":"off","before":"100%"}}
+{"ts":"2026-12-21T14:45:09.476Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-002"]}}
+{"ts":"2026-12-21T14:45:12.479Z","agent":"gatekeeper","incidentId":"inc-002","step":"gate_check#0","event":"note","data":{"message":"PR #7 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T14:45:16.541Z","agent":"shift","incidentId":"inc-002","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T14:45:16.546Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T14:45:16.547Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T14:45:16.549Z","agent":"shift","incidentId":"inc-002","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T14:45:16.550Z","agent":"shift","incidentId":"inc-002","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T14:45:16.551Z","agent":"shift","incidentId":"inc-002","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T14:45:16.551Z","agent":"shift","incidentId":"inc-002","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T14:45:16.557Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T14:45:16.559Z","agent":"shift","incidentId":"inc-002","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T14:45:16.561Z","agent":"shift","incidentId":"inc-002","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T14:45:16.561Z","agent":"shift","incidentId":"inc-002","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T14:45:16.562Z","agent":"shift","incidentId":"inc-002","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T14:45:16.562Z","agent":"shift","incidentId":"inc-002","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T14:45:16.568Z","agent":"shift","incidentId":"inc-002","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T14:45:16.568Z","agent":"shift","incidentId":"inc-002","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T14:45:16.571Z","agent":"shift","incidentId":"inc-002","event":"outcome","data":{"message":"inc-002: passed-first-try (https://github.com/yash4428/nightcause/pull/7)","incidentId":"inc-002","rootService":"checkout","confidence":"medium","prNumber":7,"prUrl":"https://github.com/yash4428/nightcause/pull/7","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T14:47:09.486Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-002"]}}
+{"ts":"2026-12-21T14:49:09.492Z","agent":"watcher","incidentId":"inc-002","event":"incident.closed","data":{"message":"closed inc-002: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T14:49:09.493Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:51:09.499Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:53:09.499Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:55:09.507Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:57:09.515Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T14:59:09.524Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:01:09.532Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:03:09.550Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:05:09.558Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:07:09.568Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:09:09.600Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:11:09.611Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:13:09.619Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:14:50.981Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #3 imageSlowLoad=5sec (was off) for 25m; expect: latency only, image-provider behind the proxy","index":2,"flag":"imageSlowLoad","variant":"5sec","before":"off"}}
+{"ts":"2026-12-21T15:15:09.631Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:17:09.645Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:19:09.659Z","agent":"watcher","incidentId":"inc-003","event":"incident.opened","data":{"message":"opened inc-003 on frontend-proxy: frontend-proxy latency=7020 (threshold 2703)","services":["frontend-proxy"],"symptoms":[{"service":"frontend-proxy","kind":"latency","value":7019.73684210525,"threshold":2702.9999999999986,"observedAt":"2026-12-21T15:19:09.646Z"}]}}
+{"ts":"2026-12-21T15:19:09.660Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:19:09.665Z","agent":"shift","incidentId":"inc-003","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T15:19:09.666Z","agent":"shift","incidentId":"inc-003","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T15:19:09.669Z","agent":"shift","incidentId":"inc-003","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T15:19:09.680Z","agent":"investigator","incidentId":"inc-003","step":"investigate","event":"note","data":{"message":"graph refreshed from 88 spans: 1 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T15:19:14.879Z","agent":"investigator","incidentId":"inc-003","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T15:19:14.880Z","agent":"shift","incidentId":"inc-003","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T15:19:14.884Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T15:19:16.458Z","agent":"fixer","incidentId":"inc-003","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-003-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-003"}}
+{"ts":"2026-12-21T15:19:42.017Z","agent":"fixer","incidentId":"inc-003","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 26 s"}}
+{"ts":"2026-12-21T15:19:42.457Z","agent":"fixer","incidentId":"inc-003","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  9 passed (9)    Start at  20:49:42    Duration  79ms (transform 64%, import 21%, tests 8%, worker 6%)"}}
+{"ts":"2026-12-21T15:19:42.493Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T15:19:42.495Z","agent":"shift","incidentId":"inc-003","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T15:19:46.998Z","agent":"fixer","incidentId":"inc-003","step":"open_pr#0","event":"note","data":{"message":"PR #8 opened/updated: https://github.com/yash4428/nightcause/pull/8"}}
+{"ts":"2026-12-21T15:19:46.999Z","agent":"shift","incidentId":"inc-003","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T15:19:47.004Z","agent":"shift","incidentId":"inc-003","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T15:20:19.074Z","agent":"gatekeeper","incidentId":"inc-003","step":"gate_check#0","event":"note","data":{"message":"PR #8 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T15:20:22.088Z","agent":"shift","incidentId":"inc-003","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T15:20:22.093Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T15:20:22.093Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T15:20:22.097Z","agent":"shift","incidentId":"inc-003","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T15:20:22.098Z","agent":"shift","incidentId":"inc-003","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T15:20:22.100Z","agent":"shift","incidentId":"inc-003","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T15:20:22.101Z","agent":"shift","incidentId":"inc-003","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T15:20:22.103Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T15:20:22.103Z","agent":"shift","incidentId":"inc-003","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T15:20:22.105Z","agent":"shift","incidentId":"inc-003","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T15:20:22.105Z","agent":"shift","incidentId":"inc-003","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T15:20:22.107Z","agent":"shift","incidentId":"inc-003","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T15:20:22.107Z","agent":"shift","incidentId":"inc-003","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T15:20:22.109Z","agent":"shift","incidentId":"inc-003","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T15:20:22.109Z","agent":"shift","incidentId":"inc-003","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T15:20:22.110Z","agent":"shift","incidentId":"inc-003","event":"outcome","data":{"message":"inc-003: passed-first-try (https://github.com/yash4428/nightcause/pull/8)","incidentId":"inc-003","rootService":"frontend-proxy","confidence":"medium","prNumber":8,"prUrl":"https://github.com/yash4428/nightcause/pull/8","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T15:21:09.670Z","agent":"watcher","incidentId":"inc-003","event":"incident.merged","data":{"message":"new symptoms merged into inc-003; services now frontend-proxy"}}
+{"ts":"2026-12-21T15:21:09.670Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:23:09.677Z","agent":"watcher","incidentId":"inc-003","event":"incident.merged","data":{"message":"new symptoms merged into inc-003; services now frontend-proxy"}}
+{"ts":"2026-12-21T15:23:09.678Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:25:09.690Z","agent":"watcher","incidentId":"inc-003","event":"incident.merged","data":{"message":"new symptoms merged into inc-003; services now frontend-proxy"}}
+{"ts":"2026-12-21T15:25:09.691Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:27:09.696Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:29:09.712Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-003"]}}
+{"ts":"2026-12-21T15:31:09.722Z","agent":"watcher","incidentId":"inc-003","event":"incident.closed","data":{"message":"closed inc-003: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T15:31:09.723Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:33:09.737Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:35:09.748Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:37:09.755Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:39:09.764Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:39:51.184Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #3 imageSlowLoad=off","index":2,"flag":"imageSlowLoad","variant":"off","before":"5sec"}}
+{"ts":"2026-12-21T15:41:09.778Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:43:09.786Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:45:09.795Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:47:09.808Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:49:09.819Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:51:09.829Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:53:09.840Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:55:09.860Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:57:09.870Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T15:59:09.879Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:01:09.888Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:03:09.897Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:05:09.907Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:07:09.916Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:09:09.928Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:09:51.463Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #4 adFailure=on (was off) for 25m; expect: errors in ad (partial)","index":3,"flag":"adFailure","variant":"on","before":"off"}}
+{"ts":"2026-12-21T16:11:09.937Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:13:09.949Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:15:09.963Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:17:09.972Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:19:09.983Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:21:09.992Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:23:10.000Z","agent":"watcher","incidentId":"inc-004","event":"incident.opened","data":{"message":"opened inc-004 on ad: ad error_rate=0.122 (threshold 0.05)","services":["ad"],"symptoms":[{"service":"ad","kind":"error_rate","value":0.12195121951219512,"threshold":0.05,"observedAt":"2026-12-21T16:23:09.993Z"}]}}
+{"ts":"2026-12-21T16:23:10.000Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:23:10.005Z","agent":"shift","incidentId":"inc-004","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T16:23:10.005Z","agent":"shift","incidentId":"inc-004","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T16:23:10.008Z","agent":"shift","incidentId":"inc-004","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T16:23:10.050Z","agent":"investigator","incidentId":"inc-004","step":"investigate","event":"note","data":{"message":"graph refreshed from 644 spans: 4 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T16:23:14.777Z","agent":"investigator","incidentId":"inc-004","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T16:23:14.778Z","agent":"shift","incidentId":"inc-004","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T16:23:14.782Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T16:23:16.395Z","agent":"fixer","incidentId":"inc-004","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-004-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-004"}}
+{"ts":"2026-12-21T16:23:55.247Z","agent":"fixer","incidentId":"inc-004","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 39 s"}}
+{"ts":"2026-12-21T16:23:55.708Z","agent":"fixer","incidentId":"inc-004","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  9 passed (9)    Start at  21:53:55    Duration  86ms (transform 66%, import 20%, tests 7%, worker 7%)"}}
+{"ts":"2026-12-21T16:23:55.755Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T16:23:55.758Z","agent":"shift","incidentId":"inc-004","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T16:24:00.304Z","agent":"fixer","incidentId":"inc-004","step":"open_pr#0","event":"note","data":{"message":"PR #9 opened/updated: https://github.com/yash4428/nightcause/pull/9"}}
+{"ts":"2026-12-21T16:24:00.305Z","agent":"shift","incidentId":"inc-004","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T16:24:00.312Z","agent":"shift","incidentId":"inc-004","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T16:24:32.282Z","agent":"gatekeeper","incidentId":"inc-004","step":"gate_check#0","event":"note","data":{"message":"PR #9 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T16:24:35.076Z","agent":"shift","incidentId":"inc-004","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T16:24:35.082Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T16:24:35.082Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T16:24:35.085Z","agent":"shift","incidentId":"inc-004","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T16:24:35.085Z","agent":"shift","incidentId":"inc-004","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T16:24:35.087Z","agent":"shift","incidentId":"inc-004","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T16:24:35.087Z","agent":"shift","incidentId":"inc-004","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T16:24:35.089Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T16:24:35.089Z","agent":"shift","incidentId":"inc-004","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T16:24:35.091Z","agent":"shift","incidentId":"inc-004","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T16:24:35.091Z","agent":"shift","incidentId":"inc-004","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T16:24:35.092Z","agent":"shift","incidentId":"inc-004","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T16:24:35.092Z","agent":"shift","incidentId":"inc-004","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T16:24:35.094Z","agent":"shift","incidentId":"inc-004","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T16:24:35.094Z","agent":"shift","incidentId":"inc-004","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T16:24:35.095Z","agent":"shift","incidentId":"inc-004","event":"outcome","data":{"message":"inc-004: passed-first-try (https://github.com/yash4428/nightcause/pull/9)","incidentId":"inc-004","rootService":"ad","confidence":"medium","prNumber":9,"prUrl":"https://github.com/yash4428/nightcause/pull/9","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T16:25:10.010Z","agent":"watcher","incidentId":"inc-004","event":"incident.merged","data":{"message":"new symptoms merged into inc-004; services now ad"}}
+{"ts":"2026-12-21T16:25:10.011Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:27:10.019Z","agent":"watcher","incidentId":"inc-004","event":"incident.merged","data":{"message":"new symptoms merged into inc-004; services now ad"}}
+{"ts":"2026-12-21T16:27:10.023Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:29:10.040Z","agent":"watcher","incidentId":"inc-004","event":"incident.merged","data":{"message":"new symptoms merged into inc-004; services now ad"}}
+{"ts":"2026-12-21T16:29:10.041Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:31:10.055Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:33:10.067Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:34:51.701Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #4 adFailure=off","index":3,"flag":"adFailure","variant":"off","before":"on"}}
+{"ts":"2026-12-21T16:35:10.079Z","agent":"watcher","incidentId":"inc-004","event":"incident.merged","data":{"message":"new symptoms merged into inc-004; services now ad"}}
+{"ts":"2026-12-21T16:35:10.079Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:37:10.088Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:39:10.097Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-004"]}}
+{"ts":"2026-12-21T16:41:10.106Z","agent":"watcher","incidentId":"inc-004","event":"incident.closed","data":{"message":"closed inc-004: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T16:41:10.107Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:43:10.119Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:45:10.126Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:47:10.142Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:49:10.151Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:51:10.162Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:53:10.174Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:55:10.186Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:57:10.203Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T16:59:10.215Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:01:10.223Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:03:10.235Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:04:51.988Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #5 recommendationCacheFailure=on (was off) for 25m; expect: recommendation slows and fails as its cache leaks","index":4,"flag":"recommendationCacheFailure","variant":"on","before":"off"}}
+{"ts":"2026-12-21T17:05:10.246Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:07:10.256Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:09:10.275Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:11:10.289Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:13:10.298Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:15:10.309Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:17:10.320Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:19:10.335Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:21:10.352Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:23:10.361Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:25:10.371Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:27:10.382Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:29:10.405Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:29:52.237Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #5 recommendationCacheFailure=off","index":4,"flag":"recommendationCacheFailure","variant":"off","before":"on"}}
+{"ts":"2026-12-21T17:31:10.418Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:33:10.424Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:35:10.431Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:37:10.448Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:39:10.459Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:41:10.468Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:43:10.483Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:45:10.494Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:47:10.503Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:49:10.520Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:51:10.538Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:53:10.560Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:55:10.570Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:57:10.580Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:59:10.600Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T17:59:52.547Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #6 paymentUnreachable=on (was off) for 25m; expect: checkout cannot reach payment; payment goes quiet","index":5,"flag":"paymentUnreachable","variant":"on","before":"off"}}
+{"ts":"2026-12-21T18:01:10.611Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:03:10.623Z","agent":"watcher","incidentId":"inc-005","event":"incident.opened","data":{"message":"opened inc-005 on checkout: checkout error_rate=1 (threshold 0.05)","services":["checkout"],"symptoms":[{"service":"checkout","kind":"error_rate","value":1,"threshold":0.05,"observedAt":"2026-12-21T18:03:10.612Z"}]}}
+{"ts":"2026-12-21T18:03:10.624Z","agent":"watcher","event":"tick","data":{"message":"15 services, 1 symptoms, 1 open incidents","services":15,"symptoms":1,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:03:10.630Z","agent":"shift","incidentId":"inc-005","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T18:03:10.631Z","agent":"shift","incidentId":"inc-005","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T18:03:10.633Z","agent":"shift","incidentId":"inc-005","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T18:03:10.886Z","agent":"investigator","incidentId":"inc-005","step":"investigate","event":"note","data":{"message":"graph refreshed from 4514 spans: 11 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T18:03:15.681Z","agent":"investigator","incidentId":"inc-005","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T18:03:15.682Z","agent":"shift","incidentId":"inc-005","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T18:03:15.690Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T18:03:17.256Z","agent":"fixer","incidentId":"inc-005","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-005-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-005"}}
+{"ts":"2026-12-21T18:03:47.814Z","agent":"fixer","incidentId":"inc-005","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 31 s"}}
+{"ts":"2026-12-21T18:03:48.244Z","agent":"fixer","incidentId":"inc-005","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  10 passed (10)    Start at  23:33:48    Duration  78ms (transform 65%, import 20%, tests 9%, worker 6%)"}}
+{"ts":"2026-12-21T18:03:48.279Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T18:03:48.281Z","agent":"shift","incidentId":"inc-005","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T18:03:52.495Z","agent":"fixer","incidentId":"inc-005","step":"open_pr#0","event":"note","data":{"message":"PR #10 opened/updated: https://github.com/yash4428/nightcause/pull/10"}}
+{"ts":"2026-12-21T18:03:52.495Z","agent":"shift","incidentId":"inc-005","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T18:03:52.500Z","agent":"shift","incidentId":"inc-005","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T18:04:24.215Z","agent":"gatekeeper","incidentId":"inc-005","step":"gate_check#0","event":"note","data":{"message":"PR #10 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T18:04:27.324Z","agent":"shift","incidentId":"inc-005","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T18:04:27.331Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T18:04:27.332Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T18:04:27.336Z","agent":"shift","incidentId":"inc-005","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T18:04:27.337Z","agent":"shift","incidentId":"inc-005","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T18:04:27.339Z","agent":"shift","incidentId":"inc-005","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T18:04:27.339Z","agent":"shift","incidentId":"inc-005","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T18:04:27.341Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T18:04:27.341Z","agent":"shift","incidentId":"inc-005","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T18:04:27.344Z","agent":"shift","incidentId":"inc-005","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T18:04:27.344Z","agent":"shift","incidentId":"inc-005","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T18:04:27.346Z","agent":"shift","incidentId":"inc-005","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T18:04:27.347Z","agent":"shift","incidentId":"inc-005","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T18:04:27.349Z","agent":"shift","incidentId":"inc-005","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T18:04:27.349Z","agent":"shift","incidentId":"inc-005","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T18:04:27.350Z","agent":"shift","incidentId":"inc-005","event":"outcome","data":{"message":"inc-005: passed-first-try (https://github.com/yash4428/nightcause/pull/10)","incidentId":"inc-005","rootService":"checkout","confidence":"medium","prNumber":10,"prUrl":"https://github.com/yash4428/nightcause/pull/10","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T18:05:10.640Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, payment"}}
+{"ts":"2026-12-21T18:05:10.640Z","agent":"watcher","event":"tick","data":{"message":"15 services, 3 symptoms, 1 open incidents","services":15,"symptoms":3,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:07:10.652Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:07:10.653Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:09:10.674Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:09:10.675Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:11:10.689Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:11:10.690Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:13:10.698Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:13:10.699Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:15:10.709Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:15:10.710Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:17:10.721Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:17:10.721Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:19:10.730Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:19:10.731Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:21:10.740Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:21:10.741Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:23:10.750Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:23:10.750Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:24:52.791Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #6 paymentUnreachable=off","index":5,"flag":"paymentUnreachable","variant":"off","before":"on"}}
+{"ts":"2026-12-21T18:25:10.759Z","agent":"watcher","incidentId":"inc-005","event":"incident.merged","data":{"message":"new symptoms merged into inc-005; services now accounting, checkout, email, fraud-detection, payment"}}
+{"ts":"2026-12-21T18:25:10.760Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:27:10.780Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:29:10.795Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-005"]}}
+{"ts":"2026-12-21T18:31:10.806Z","agent":"watcher","incidentId":"inc-005","event":"incident.closed","data":{"message":"closed inc-005: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T18:31:10.806Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:33:10.816Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:35:10.832Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:37:10.848Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:39:10.856Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:41:10.865Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:43:10.883Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:45:10.892Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:47:10.900Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:49:10.909Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:51:10.919Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:53:10.933Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:54:53.102Z","agent":"chaos","event":"fault.on","data":{"message":"INJECTED #7 productCatalogLockContention=on (was off) for 25m; expect: latency only, product-catalog database lock contention","index":6,"flag":"productCatalogLockContention","variant":"on","before":"off"}}
+{"ts":"2026-12-21T18:55:10.946Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:57:10.961Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T18:59:10.978Z","agent":"watcher","incidentId":"inc-006","event":"incident.opened","data":{"message":"opened inc-006 on frontend, frontend-proxy, product-catalog, recommendation: frontend latency=15000 (threshold 1569); frontend-proxy latency=9643 (threshold 1368); product-catalog latency=15000 (threshold 1881); recommendation latency=15000 (threshold 950)","services":["frontend","frontend-proxy","product-catalog","recommendation"],"symptoms":[{"service":"frontend","kind":"latency","value":15000,"threshold":1568.9189189189192,"observedAt":"2026-12-21T18:59:10.963Z"},{"service":"frontend-proxy","kind":"latency","value":9642.85714285713,"threshold":1368.0000000000011,"observedAt":"2026-12-21T18:59:10.963Z"},{"service":"product-catalog","kind":"latency","value":15000,"threshold":1880.5594405594393,"observedAt":"2026-12-21T18:59:10.963Z"},{"service":"recommendation","kind":"latency","value":15000,"threshold":950.3999999999995,"observedAt":"2026-12-21T18:59:10.963Z"}]}}
+{"ts":"2026-12-21T18:59:10.979Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-006"]}}
+{"ts":"2026-12-21T18:59:10.987Z","agent":"shift","incidentId":"inc-006","step":"detect","event":"step.start","data":{"message":"step 1/12 detect started"}}
+{"ts":"2026-12-21T18:59:10.987Z","agent":"shift","incidentId":"inc-006","step":"detect","event":"step.end","data":{"message":"step 1/12 detect done"}}
+{"ts":"2026-12-21T18:59:10.991Z","agent":"shift","incidentId":"inc-006","step":"investigate","event":"step.start","data":{"message":"step 2/12 investigate started"}}
+{"ts":"2026-12-21T18:59:11.120Z","agent":"investigator","incidentId":"inc-006","step":"investigate","event":"note","data":{"message":"graph refreshed from 2097 spans: 16 CALLS edges in falkordb"}}
+{"ts":"2026-12-21T18:59:16.456Z","agent":"investigator","incidentId":"inc-006","event":"llm.call","data":{"message":"Investigator model call"}}
+{"ts":"2026-12-21T18:59:16.457Z","agent":"shift","incidentId":"inc-006","step":"investigate","event":"step.end","data":{"message":"step 2/12 investigate done"}}
+{"ts":"2026-12-21T18:59:16.464Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#0","event":"step.start","data":{"message":"step 3/12 draft_fix#0 started"}}
+{"ts":"2026-12-21T18:59:17.949Z","agent":"fixer","incidentId":"inc-006","step":"draft_fix#0","event":"note","data":{"message":"asking Tirion (session rootcause-inc-006-a0) for a remediation in /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/state/worktrees/inc-006"}}
+{"ts":"2026-12-21T19:00:39.740Z","agent":"fixer","incidentId":"inc-006","step":"draft_fix#0","event":"note","data":{"message":"Tirion finished after 82 s"}}
+{"ts":"2026-12-21T19:00:40.157Z","agent":"fixer","incidentId":"inc-006","step":"draft_fix#0","event":"note","data":{"message":"guard tests pass:       Tests  10 passed (10)    Start at  00:30:40    Duration  77ms (transform 66%, import 20%, tests 8%, worker 6%)"}}
+{"ts":"2026-12-21T19:00:40.190Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#0","event":"step.end","data":{"message":"step 3/12 draft_fix#0 done"}}
+{"ts":"2026-12-21T19:00:40.192Z","agent":"shift","incidentId":"inc-006","step":"open_pr#0","event":"step.start","data":{"message":"step 4/12 open_pr#0 started"}}
+{"ts":"2026-12-21T19:00:44.818Z","agent":"fixer","incidentId":"inc-006","step":"open_pr#0","event":"note","data":{"message":"PR #11 opened/updated: https://github.com/yash4428/nightcause/pull/11"}}
+{"ts":"2026-12-21T19:00:44.818Z","agent":"shift","incidentId":"inc-006","step":"open_pr#0","event":"step.end","data":{"message":"step 4/12 open_pr#0 done"}}
+{"ts":"2026-12-21T19:00:44.823Z","agent":"shift","incidentId":"inc-006","step":"gate_check#0","event":"step.start","data":{"message":"step 5/12 gate_check#0 started"}}
+{"ts":"2026-12-21T19:01:10.991Z","agent":"watcher","incidentId":"inc-006","event":"incident.merged","data":{"message":"new symptoms merged into inc-006; services now frontend, frontend-proxy, product-catalog, recommendation"}}
+{"ts":"2026-12-21T19:01:10.991Z","agent":"watcher","event":"tick","data":{"message":"15 services, 4 symptoms, 1 open incidents","services":15,"symptoms":4,"open":["inc-006"]}}
+{"ts":"2026-12-21T19:01:16.376Z","agent":"gatekeeper","incidentId":"inc-006","step":"gate_check#0","event":"note","data":{"message":"PR #11 attempt 1: gate OK, 0 issue(s) → ready"}}
+{"ts":"2026-12-21T19:01:19.893Z","agent":"shift","incidentId":"inc-006","step":"gate_check#0","event":"step.end","data":{"message":"step 5/12 gate_check#0 done"}}
+{"ts":"2026-12-21T19:01:19.901Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#1","event":"step.start","data":{"message":"step 6/12 draft_fix#1 started"}}
+{"ts":"2026-12-21T19:01:19.901Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#1","event":"step.end","data":{"message":"step 6/12 draft_fix#1 done"}}
+{"ts":"2026-12-21T19:01:19.905Z","agent":"shift","incidentId":"inc-006","step":"open_pr#1","event":"step.start","data":{"message":"step 7/12 open_pr#1 started"}}
+{"ts":"2026-12-21T19:01:19.905Z","agent":"shift","incidentId":"inc-006","step":"open_pr#1","event":"step.end","data":{"message":"step 7/12 open_pr#1 done"}}
+{"ts":"2026-12-21T19:01:19.908Z","agent":"shift","incidentId":"inc-006","step":"gate_check#1","event":"step.start","data":{"message":"step 8/12 gate_check#1 started"}}
+{"ts":"2026-12-21T19:01:19.908Z","agent":"shift","incidentId":"inc-006","step":"gate_check#1","event":"step.end","data":{"message":"step 8/12 gate_check#1 done"}}
+{"ts":"2026-12-21T19:01:19.911Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#2","event":"step.start","data":{"message":"step 9/12 draft_fix#2 started"}}
+{"ts":"2026-12-21T19:01:19.911Z","agent":"shift","incidentId":"inc-006","step":"draft_fix#2","event":"step.end","data":{"message":"step 9/12 draft_fix#2 done"}}
+{"ts":"2026-12-21T19:01:19.914Z","agent":"shift","incidentId":"inc-006","step":"open_pr#2","event":"step.start","data":{"message":"step 10/12 open_pr#2 started"}}
+{"ts":"2026-12-21T19:01:19.914Z","agent":"shift","incidentId":"inc-006","step":"open_pr#2","event":"step.end","data":{"message":"step 10/12 open_pr#2 done"}}
+{"ts":"2026-12-21T19:01:19.916Z","agent":"shift","incidentId":"inc-006","step":"gate_check#2","event":"step.start","data":{"message":"step 11/12 gate_check#2 started"}}
+{"ts":"2026-12-21T19:01:19.917Z","agent":"shift","incidentId":"inc-006","step":"gate_check#2","event":"step.end","data":{"message":"step 11/12 gate_check#2 done"}}
+{"ts":"2026-12-21T19:01:19.919Z","agent":"shift","incidentId":"inc-006","step":"record_outcome","event":"step.start","data":{"message":"step 12/12 record_outcome started"}}
+{"ts":"2026-12-21T19:01:19.919Z","agent":"shift","incidentId":"inc-006","step":"record_outcome","event":"step.end","data":{"message":"step 12/12 record_outcome done"}}
+{"ts":"2026-12-21T19:01:19.920Z","agent":"shift","incidentId":"inc-006","event":"outcome","data":{"message":"inc-006: passed-first-try (https://github.com/yash4428/nightcause/pull/11)","incidentId":"inc-006","rootService":"product-catalog","confidence":"high","prNumber":11,"prUrl":"https://github.com/yash4428/nightcause/pull/11","outcome":"passed-first-try","attempts":1}}
+{"ts":"2026-12-21T19:03:11.009Z","agent":"watcher","incidentId":"inc-006","event":"incident.merged","data":{"message":"new symptoms merged into inc-006; services now checkout, frontend, frontend-proxy, product-catalog, recommendation"}}
+{"ts":"2026-12-21T19:03:11.010Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-006"]}}
+{"ts":"2026-12-21T19:05:11.021Z","agent":"watcher","incidentId":"inc-006","event":"incident.merged","data":{"message":"new symptoms merged into inc-006; services now checkout, frontend, frontend-proxy, product-catalog, recommendation"}}
+{"ts":"2026-12-21T19:05:11.021Z","agent":"watcher","event":"tick","data":{"message":"15 services, 5 symptoms, 1 open incidents","services":15,"symptoms":5,"open":["inc-006"]}}
+{"ts":"2026-12-21T19:07:11.033Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-006"]}}
+{"ts":"2026-12-21T19:09:11.040Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 1 open incidents","services":15,"symptoms":0,"open":["inc-006"]}}
+{"ts":"2026-12-21T19:11:11.051Z","agent":"watcher","incidentId":"inc-006","event":"incident.closed","data":{"message":"closed inc-006: signals normal for 3 intervals"}}
+{"ts":"2026-12-21T19:11:11.052Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:13:11.062Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:15:11.072Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:17:11.086Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:19:11.096Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:19:53.360Z","agent":"chaos","event":"fault.off","data":{"message":"REVERTED #7 productCatalogLockContention=off","index":6,"flag":"productCatalogLockContention","variant":"off","before":"on"}}
+{"ts":"2026-12-21T19:20:03.364Z","agent":"chaos","event":"chaos.done","data":{"message":"schedule finished; every flag is off"}}
+{"ts":"2026-12-21T19:21:11.110Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:23:11.121Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:25:11.130Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:27:11.140Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:29:11.152Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:31:11.162Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:33:11.176Z","agent":"watcher","event":"tick","data":{"message":"15 services, 0 symptoms, 0 open incidents","services":15,"symptoms":0,"open":[]}}
+{"ts":"2026-12-21T19:34:43.037Z","agent":"shift","event":"shift.wrapping-up","data":{"message":"shift time is over; finishing the incident in progress, then writing the morning report"}}
+{"ts":"2026-12-21T19:34:43.497Z","agent":"shift","event":"report.written","data":{"message":"morning report written: /Users/yashaggarwal/Desktop/projects/rootcause-night-shift/reports/2026-12-21.md"}}
+{"ts":"2026-12-21T19:34:43.498Z","agent":"shift","event":"shift.end","data":{"message":"night shift ended after 6.50 h"}}
