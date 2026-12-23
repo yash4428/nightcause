@@ -106,7 +106,8 @@ SonarQube Cloud analyses every push and pull request; the quality gate must pass
 
 ## Tools used to build it
 
-Built with **Tirion** (Sonar's coding agent) and **Claude Code** (Anthropic). Every commit made with an AI assistant
+Built with **Tirion** (Sonar's coding agent) and **Claude Code** (Anthropic). Tirion and the agents' own model calls
+use **Kimi K3** (`moonshotai.kimi-k3`) on **Amazon Bedrock**. Every commit made with an AI assistant
 says so in its message. The project runs on **Omega** (`@future-agi/omega-core`, `-sdk`, `-memory` from npm only).
 
 ## License
