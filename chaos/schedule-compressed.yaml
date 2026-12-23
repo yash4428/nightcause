@@ -1,0 +1,39 @@
+# A compressed copy of chaos/schedule.yaml for the post-fix rerun on 23 December: the same seven faults, flags and
+# variants in the same order, 10 minutes each with 8 minutes of recovery between them (about 2.2 hours in all).
+# Public like the original; the agents never read it, they only see telemetry.
+faults:
+  - at: 10m
+    flag: paymentFailure
+    variant: "100%"
+    for: 10m
+    expect: errors in payment, cascading to checkout and frontend
+  - at: 28m
+    flag: cartFailure
+    variant: "100%"
+    for: 10m
+    expect: errors in cart
+  - at: 46m
+    flag: imageSlowLoad
+    variant: 5sec
+    for: 10m
+    expect: latency only, image-provider behind the proxy
+  - at: 64m
+    flag: adFailure
+    variant: "on"
+    for: 10m
+    expect: errors in ad (partial)
+  - at: 82m
+    flag: recommendationCacheFailure
+    variant: "on"
+    for: 10m
+    expect: recommendation slows and fails as its cache leaks
+  - at: 100m
+    flag: paymentUnreachable
+    variant: "on"
+    for: 10m
+    expect: checkout cannot reach payment; payment goes quiet
+  - at: 118m
+    flag: productCatalogLockContention
+    variant: "on"
+    for: 10m
+    expect: latency only, product-catalog database lock contention

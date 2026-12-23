@@ -6,6 +6,7 @@
  *
  *     npm run chaos                 start the schedule now (or continue a started one)
  *     npm run chaos -- --reset      start over (turns every scheduled flag off first)
+ *     npm run chaos -- --reset --schedule chaos/schedule-compressed.yaml   play another public schedule
  */
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -121,7 +122,11 @@ function saveState(file: string, s: ChaosState): void {
 async function main(): Promise<void> {
   const config = loadConfig();
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  const faults = loadSchedule(join(root, "chaos", "schedule.yaml"));
+  // --schedule <file> plays another public schedule (e.g. chaos/schedule-compressed.yaml); default chaos/schedule.yaml
+  const custom = process.argv[process.argv.indexOf("--schedule") + 1];
+  const scheduleFile =
+    process.argv.includes("--schedule") && custom ? resolve(custom) : join(root, "chaos", "schedule.yaml");
+  const faults = loadSchedule(scheduleFile);
   const flagdPath = resolve(root, config.DEMO_REPO_PATH, "src", "flagd", "demo.flagd.json");
   const stateFile = resolve(root, config.STATE_DIR, "chaos.json");
   const logger = new Logger({
