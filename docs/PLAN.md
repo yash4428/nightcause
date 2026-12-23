@@ -1,6 +1,6 @@
 # Plan
 
-RootCause Night Shift: five Omega agents watch the OpenTelemetry Demo overnight, find the root cause of each incident
+NightCause: five Omega agents watch the OpenTelemetry Demo overnight, find the root cause of each incident
 through a FalkorDB dependency graph, ask Tirion for a remediation PR, hold the PR behind the SonarQube quality gate,
 and write an honest morning report. Spec: the PRD (kept outside the repo). Decisions: [DECISIONS.md](DECISIONS.md).
 

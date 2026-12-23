@@ -110,7 +110,7 @@ export async function checkGate(
   } else if (decision.action === "needs-human" || decision.action === "reject") {
     await deps.effects.once(effectKey(incidentId, "needs_human", attempt), async () => {
       await deps.github.addLabel(pr.number, LABEL_HUMAN);
-      await deps.github.comment(pr.number, `RootCause Gatekeeper: this needs a human. ${decision.reason}`);
+      await deps.github.comment(pr.number, `NightCause Gatekeeper: this needs a human. ${decision.reason}`);
       return true;
     });
   }

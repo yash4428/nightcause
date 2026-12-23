@@ -142,7 +142,7 @@ export async function draftFix(
 
 export function prBody(d: Diagnosis, r: Remediation): string {
   return [
-    `## RootCause Night Shift: ${d.incidentId}`,
+    `## NightCause: ${d.incidentId}`,
     ``,
     `**Root cause:** \`${d.rootService}\` (confidence: ${d.confidence})`,
     `**Blast radius:** ${d.blastRadius.map((s) => `\`${s}\``).join(", ") || "none"}`,
@@ -178,7 +178,7 @@ export async function openPr(d: Diagnosis, r: Remediation, deps: FixerDeps): Pro
       }
       return deps.github.openDraftPr(
         branch,
-        `RootCause: ${d.rootService} remediation for ${d.incidentId}`,
+        `NightCause: ${d.rootService} remediation for ${d.incidentId}`,
         prBody(d, r),
       );
     },

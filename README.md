@@ -1,6 +1,6 @@
-# RootCause Night Shift
+# NightCause
 
-Your on-call engineer sleeps. RootCause takes the night shift, and nothing it writes merges without passing SonarQube.
+Your on-call engineer sleeps. NightCause takes the night shift, and nothing it writes merges without passing SonarQube.
 
 A crew of five [Omega](https://github.com/future-agi/omega) agents watches the
 [OpenTelemetry Demo](https://github.com/open-telemetry/opentelemetry-demo) shop overnight. When something breaks, it

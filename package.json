@@ -1,5 +1,5 @@
 {
-  "name": "rootcause-night-shift",
+  "name": "nightcause",
   "version": "0.1.0",
   "description": "Omega agents that take the night shift on the OpenTelemetry Demo: detect, find the root cause in FalkorDB, fix through Tirion, gate on SonarQube, report.",
   "scripts": {
